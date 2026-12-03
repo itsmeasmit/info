@@ -211,55 +211,6 @@ function initThemeSwitch() {
   }
 }
 
-/* ---------- liquid cursor: a glass droplet that stretches, plus water ripples ---------- */
-
-function initLiquidCursor() {
-  if (!fine() || reduced()) return;
-  const cur = document.createElement('div');
-  cur.className = 'cursor';
-  cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<span class="cursor-blob"></span><span class="cursor-label"></span>';
-  document.body.append(cur);
-  document.documentElement.classList.add('has-cursor');
-  const blob = cur.firstElementChild, label = cur.lastElementChild;
-
-  let x = -200, y = -200, px = x, py = y;          // pointer now / last frame
-  let stretch = 0, sv = 0, angle = 0;
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    x = e.clientX; y = e.clientY;
-    cur.classList.add('on');
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
-  addEventListener('pointerdown', () => cur.classList.add('down'));
-  addEventListener('pointerup', () => cur.classList.remove('down'));
-  document.addEventListener('pointerover', (e) => {
-    const view = e.target.closest?.('[data-cursor="view"]');
-    const hover = e.target.closest?.('a, button, [data-cursor], label, summary');
-    cur.classList.toggle('view', Boolean(view));
-    cur.classList.toggle('hover', Boolean(hover) && !view);
-    label.textContent = view?.dataset.cursorLabel || 'View';
-  });
-
-  const loop = () => {
-    const vx = x - px, vy = y - py;
-    const speed = Math.hypot(vx, vy);
-    px = x; py = y;
-    if (speed > 0.5) angle = Math.atan2(vy, vx);
-    // spring towards a stretch that grows with speed; overshoot gives the wobble
-    const big = cur.classList.contains('view') || cur.classList.contains('hover');
-    const target = Math.min(big ? 0.25 : 0.7, speed / (big ? 90 : 38));
-    sv += (target - stretch) * 0.2;
-    sv *= 0.7;
-    stretch += sv;
-    const sx = 1 + stretch, sy = 1 / (1 + stretch * 0.85);
-    cur.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    blob.style.transform = `rotate(${angle}rad) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-}
-
 /* ---------- water: the whole screen behaves like a liquid surface ----------
    A small wave simulation runs on a low-resolution grid. Moving the cursor (or a
    finger) pushes the surface; waves spread, bounce and fade, and are drawn as
@@ -354,7 +305,6 @@ export function initLiquid() {
   if (canRefract()) document.documentElement.classList.add('lg-refract');
   initPointer();
   initThemeSwitch();
-  initLiquidCursor();
   initWater();
   slidingThumb(document.querySelector('.nav'), { itemSelector: 'a.link', activeSelector: 'a.link[aria-current="true"]', followHover: true });
 }

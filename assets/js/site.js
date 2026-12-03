@@ -1,11 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=7';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=7';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=8';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=8';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
-  initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter, currentTheme
-} from './ui.js?v=7';
-import { initLiquid, slidingThumb } from './liquid.js?v=7';
+  initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
+} from './ui.js?v=8';
+import { initLiquid, slidingThumb } from './liquid.js?v=8';
+import { startArt } from './hero-art.js?v=8';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -59,7 +60,7 @@ function runLoader(ready) {
 
 function setFields(s) {
   const loc = String(s.location || '').split(',').map((x) => x.trim()).filter(Boolean);
-  const values = { ...s, role_label: s.role ? `[ ${s.role} ]` : '', location_short: loc.slice(-2).join(', ') };
+  const values = { ...s, first_name: String(s.name || '').trim().split(/\s+/)[0], role_label: s.role ? `[ ${s.role} ]` : '', location_short: loc.slice(-2).join(', ') };
   for (const el of $$('[data-field]')) {
     const v = values[el.dataset.field];
     if (v) el.textContent = v;
@@ -456,19 +457,7 @@ const fontsReady = document.fonts?.ready || Promise.resolve();
 runLoader(Promise.race([Promise.all([contentReady, fontsReady]), new Promise((r) => setTimeout(r, 3500))]))
   .then(() => { $('#hero-name').classList.add('in'); });
 
-// 3D hero: loaded after the first paint so the text shows first.
-const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-later(startScene);
-async function startScene() {
-  try {
-    const { startHero } = await import('./hero3d.js?v=7');
-    const ctl = await startHero($('#hero-canvas'), { reduced: reducedMotion(), light: currentTheme() === 'light' });
-    if (!ctl) throw new Error('WebGL unavailable');
-    addEventListener('themechange', (e) => ctl.setTheme(e.detail === 'light'));
-  } catch (err) {
-    console.info('[portfolio] 3D hero unavailable, showing the still version.', err.message);
-    $('#hero-fallback').hidden = false;
-  }
-}
+// Hero design board.
+startArt($('#art'));
 
 if (mode === 'demo') console.info('[portfolio] Demo mode: add Supabase keys to assets/js/config.js to go live.');

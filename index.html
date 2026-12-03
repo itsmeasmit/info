@@ -15,15 +15,15 @@
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   
-  <link rel="modulepreload" href="assets/js/site.js?v=7">
-  <link rel="stylesheet" href="assets/css/site.css?v=7">
+  <link rel="modulepreload" href="assets/js/site.js?v=8">
+  <link rel="stylesheet" href="assets/css/site.css?v=8">
   <script>
     // Apply the saved theme before the page paints, and decide whether to show the intro.
     try { if (localStorage.getItem('aa-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     try { if (sessionStorage.getItem('aa-intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}
   </script>
   <style>.no-intro .loader { display: none; }</style>
-  <script type="module" src="assets/js/site.js?v=7"></script>
+  <script type="module" src="assets/js/site.js?v=8"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -75,7 +75,60 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-name">
-      <div class="hero-canvas" id="hero-canvas"><div class="hero-fallback" id="hero-fallback" hidden></div></div>
+      <!-- A live design board: things a UI/UX and graphic designer works with every day -->
+      <div class="art" id="art" aria-label="An illustrated design board: an app screen, colour palette, type card, UI components and a pen-tool curve">
+        <svg class="art-pen" data-depth="1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="pen-path" d="M6 72 C 18 18, 44 8, 54 40 S 84 88, 96 22" pathLength="1"/>
+          <line class="pen-handle" x1="6" y1="72" x2="18" y2="18"/><line class="pen-handle" x1="44" y1="8" x2="64" y2="72"/><line class="pen-handle" x1="84" y1="88" x2="96" y2="22"/>
+          <circle class="pen-knob" cx="18" cy="18" r=".9"/><circle class="pen-knob" cx="44" cy="8" r=".9"/><circle class="pen-knob" cx="64" cy="72" r=".9"/><circle class="pen-knob" cx="84" cy="88" r=".9"/>
+          <rect class="pen-anchor" x="4.8" y="70.8" width="2.4" height="2.4"/><rect class="pen-anchor" x="52.8" y="38.8" width="2.4" height="2.4"/><rect class="pen-anchor" x="94.8" y="20.8" width="2.4" height="2.4"/>
+        </svg>
+
+        <div class="art-phone glass-card" data-depth="3" aria-hidden="true">
+          <div class="screen">
+            <div class="app-bar"><span class="app-time">9:41</span><span class="app-notch"></span><span class="app-icons"><i></i><i></i><i></i></span></div>
+            <div class="app-head"><div><small>Good morning</small><b>Discover</b></div><span class="app-avatar"></span></div>
+            <div class="app-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>Search used phones, bikes…</span></div>
+            <div class="app-chips"><span class="on">All</span><span>Phones</span><span>Bikes</span><span>Books</span></div>
+            <div class="app-grid">
+              <div class="app-card"><div class="thumb t1"></div><i class="ln w80"></i><i class="ln w50"></i><b>Rs 12,500</b></div>
+              <div class="app-card"><div class="thumb t2"></div><i class="ln w70"></i><i class="ln w40"></i><b>Rs 3,200</b></div>
+              <div class="app-card"><div class="thumb t3"></div><i class="ln w60"></i><i class="ln w50"></i><b>Rs 45,000</b></div>
+              <div class="app-card"><div class="thumb t4"></div><i class="ln w80"></i><i class="ln w30"></i><b>Rs 800</b></div>
+            </div>
+            <div class="app-tabs"><span class="on"></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <div class="art-palette glass-card" data-depth="5">
+          <span class="art-label">palette</span>
+          <div class="swatches" role="group" aria-label="Recolour the app screen">
+            <button type="button" class="swatch on" style="--c:#FEC544" data-color="#FEC544" aria-label="Amber" aria-pressed="true"><i></i><span>FEC544</span></button>
+            <button type="button" class="swatch" style="--c:#19C3B4" data-color="#19C3B4" aria-label="Teal" aria-pressed="false"><i></i><span>19C3B4</span></button>
+            <button type="button" class="swatch" style="--c:#6C7BFF" data-color="#6C7BFF" aria-label="Indigo" aria-pressed="false"><i></i><span>6C7BFF</span></button>
+            <button type="button" class="swatch" style="--c:#FF7A6B" data-color="#FF7A6B" aria-label="Coral" aria-pressed="false"><i></i><span>FF7A6B</span></button>
+          </div>
+        </div>
+
+        <div class="art-type glass-card" data-depth="4" aria-hidden="true">
+          <span class="art-label">type</span>
+          <b class="type-aa">Aa</b>
+          <span class="type-meta">SF Pro Display<br>Heavy, 800</span>
+        </div>
+
+        <div class="art-ui glass-card" data-depth="6">
+          <span class="art-label">components</span>
+          <button type="button" class="ui-btn" id="ui-btn" tabindex="-1">Buy now</button>
+          <label class="ui-row"><span>Notifications</span><button type="button" class="ui-toggle on" id="ui-toggle" role="switch" aria-checked="true" aria-label="Notifications"><i></i></button></label>
+          <div class="ui-slider" aria-hidden="true"><i class="fill"></i><i class="knob"></i></div>
+        </div>
+
+        <div class="art-select" id="art-select" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="art-size"></span></div>
+
+        <div class="art-cursor me" id="cur-me" data-depth="8" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.5-6.5 1.8L7.3 18z"/></svg><span data-field="first_name">Angel</span></div>
+        <div class="art-cursor client" id="cur-client" data-depth="8" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.5-6.5 1.8L7.3 18z"/></svg><span>Client</span></div>
+        <div class="art-comment" id="art-comment" aria-hidden="true">Looks great!</div>
+      </div>
       <div class="wrap hero-top">
         <p class="mono" data-field="role_label">[ UI/UX &amp; Graphic Designer ]</p>
         <span class="status" id="status" hidden><span class="dot" aria-hidden="true"></span><span data-field="availability_note">Available for freelance work</span></span>

@@ -1,13 +1,14 @@
 # Angel Acharya: portfolio and admin panel
 
-A dark, animated portfolio (intro loader, 3D hero, scroll effects, light/dark toggle, a page for each project) with an admin panel at `/admin/` for adding, editing, hiding, reordering and deleting everything on the site. It's plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages like your current site. Content is stored in **Supabase** (free tier): a database, a login and image storage.
+A dark, animated portfolio (intro loader, interactive design board, liquid glass controls, scroll effects, light/dark toggle, a page for each project) with an admin panel at `/admin/` for adding, editing, hiding, reordering and deleting everything on the site. It's plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages like your current site. Content is stored in **Supabase** (free tier): a database, a login and image storage.
 
 ```
 index.html               the home page
 project.html             one page per project  →  project.html?id=…
 admin/                   the admin panel  →  yoursite/admin/
 assets/css/site.css      all site styles (colours and fonts are at the top)
-assets/js/hero3d.js      the 3D shape in the hero (three.js in assets/lib/)
+assets/js/hero-art.js    the design board in the hero (tilt and the cursor demo)
+assets/js/liquid.js      liquid glass motion and the water effect
 assets/js/ui.js          cursor, reveals, theme toggle, lightbox
 assets/js/config.js      ← your Supabase URL and key go here
 assets/js/schema.js      the list of sections and fields (the admin forms are built from it)
