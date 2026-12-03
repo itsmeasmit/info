@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio admin</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body class="admin">
+  <div class="boot" id="boot">Loading…</div>
+
+  <!-- Sign in (Supabase mode only) -->
+  <main class="auth" id="login" hidden>
+    <form class="auth-card" id="login-form" novalidate>
+      <h1>Sign in</h1>
+      <p class="muted">Manage the content on your portfolio.</p>
+      <div class="f">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+      </div>
+      <div class="f">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-ink" type="submit">Sign in</button>
+      <button class="linkish" type="button" id="forgot">Forgot your password?</button>
+      <p class="auth-msg" id="login-msg" role="alert"></p>
+    </form>
+  </main>
+
+  <main class="auth" id="set-password" hidden>
+    <form class="auth-card" id="password-form" novalidate>
+      <h1>Choose a new password</h1>
+      <div class="f">
+        <label for="new-password">New password</label>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+        <p class="help">At least 8 characters.</p>
+      </div>
+      <button class="btn btn-ink" type="submit">Save password</button>
+      <p class="auth-msg" id="password-msg" role="alert"></p>
+    </form>
+  </main>
+
+  <div class="shell" id="app" hidden>
+    <aside class="sidebar">
+      <div class="side-top">
+        <a class="side-brand" href="#/">Portfolio admin</a>
+        <span class="mode-pill" id="mode-pill"></span>
+      </div>
+      <nav class="side-nav" id="side-nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <a href="../" target="_blank" rel="noopener">View site</a>
+        <button class="linkish" id="sign-out" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main class="panel" id="panel" tabindex="-1"></main>
+  </div>
+
+  <dialog class="editor" id="editor" aria-labelledby="editor-title">
+    <form id="editor-form" method="dialog" novalidate>
+      <header class="editor-head">
+        <h2 id="editor-title">Edit</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="editor-body" id="editor-body"></div>
+      <footer class="editor-foot">
+        <button type="button" class="btn btn-line" data-close>Cancel</button>
+        <button type="submit" class="btn btn-ink" id="editor-save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-line" value="cancel">Cancel</button>
+        <button class="btn btn-danger" value="ok" id="confirm-ok">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

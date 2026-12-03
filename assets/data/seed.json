@@ -1,0 +1,156 @@
+{
+  "settings": {
+    "name": "Angel Acharya",
+    "greeting": "नमस्ते, I'm",
+    "role": "UI/UX & Graphic Designer",
+    "intro": "I design clear, friendly interfaces and bold graphics for brands, clubs and events across Nepal, from marketplace apps to festival greetings.",
+    "photo_url": "https://angelacharya.info.np/assets/img/section/hero-img.jpg",
+    "bio": "I'm a UI/UX and graphic designer with a strong focus on digital branding. I design for clients of all sizes, from modern websites and online stores to social media campaigns and print.\n\nI like bold interfaces and meaningful interactions: products that look good and are easy to use. I'm also studying Computer Engineering, so I can talk to developers in their language and hand over designs that are ready to build.",
+    "email": "mail@angelacharya.com.np",
+    "phone": "+977-9847476000",
+    "location": "Siyari-4, Shivapur, Rupandehi, Nepal",
+    "languages": "English, Nepali",
+    "freelance": true,
+    "availability_note": "Available for freelance work",
+    "cv_url": "https://angelacharya.info.np/cv/Resume@Angel.pdf",
+    "contact_heading": "Have a project in mind?",
+    "contact_text": "I'm always open to new projects, creative ideas and chances to be part of your vision. Send a message and I'll get back to you.",
+    "seo_description": "Angel Acharya is a UI/UX and graphic designer from Rupandehi, Nepal, designing apps, websites, branding and social media graphics."
+  },
+  "projects": [
+    {
+      "title": "Bechdim",
+      "summary": "A marketplace for selling used goods online.",
+      "description": "Bechdim helps people sell things they no longer need. I designed the full interface with one goal: make listing an item and finding a deal feel equally simple, for both sellers and buyers.",
+      "cover_url": "",
+      "role": "UI/UX design",
+      "tags": ["Mobile app", "Marketplace", "Figma"],
+      "year": "",
+      "link_url": "https://www.figma.com/file/fTL28DKJadBhmYDXNj90Qs/bechdim?type=design&node-id=0%3A1&mode=design&t=0JGbw1c2HSFaRAH2-1",
+      "link_label": "View in Figma",
+      "featured": true
+    },
+    {
+      "title": "EventHUB",
+      "summary": "Event ticket booking, built as a college mini project.",
+      "description": "EventHUB lets people browse events, buy tickets and manage their bookings in one place. My team and I built it as our college mini project, and I led the interface design.",
+      "cover_url": "",
+      "role": "UI design, team project",
+      "tags": ["Web app", "Ticketing", "Figma"],
+      "year": "",
+      "link_url": "https://www.figma.com/file/Z8xlYEgeCZaaIIYo5w8bS5/Event-management?type=design&node-id=0%3A1&t=9PaaV7YOgtAfrGeT-1",
+      "link_label": "View in Figma",
+      "featured": true
+    }
+  ],
+  "gallery": [
+    { "title": "LECATHON banner", "image_url": "https://angelacharya.info.np/assets/img/portfolio/portfolio7.jpg", "category": "Event banners", "client": "Lumbini Engineering College", "year": "2022" },
+    { "title": "Tihar wish", "image_url": "https://angelacharya.info.np/assets/img/portfolio/portfolio2.jpg", "category": "Festival greetings", "client": "Just Sarcastic Things", "year": "" },
+    { "title": "Women's Day", "image_url": "https://angelacharya.info.np/assets/img/portfolio/portfolio3.jpg", "category": "Social media", "client": "Rotaract Club of Central Siyari", "year": "" },
+    { "title": "Shivaratri banner", "image_url": "https://angelacharya.info.np/assets/img/portfolio/portfolio4.jpg", "category": "Festival greetings", "client": "Rotaract Club of Central Siyari", "year": "" },
+    { "title": "Dashain wish", "image_url": "https://angelacharya.info.np/assets/img/portfolio/portfolio5.jpg", "category": "Festival greetings", "client": "", "year": "" },
+    { "title": "Rotary marathon banner", "image_url": "https://angelacharya.info.np/assets/img/portfolio/portfolio6.jpg", "category": "Event banners", "client": "Rotary", "year": "" }
+  ],
+  "services": [
+    { "title": "UI/UX design", "description": "Research, wireframes, prototypes and polished screens for apps and websites, ready to hand over to developers.", "icon": "layout", "link_url": "", "link_label": "" },
+    { "title": "Graphic design", "description": "Posters, banners, festival greetings and social media posts that look consistent with your brand.", "icon": "pen", "link_url": "", "link_label": "" },
+    { "title": "Video editing", "description": "Short promos, event highlights and reels, edited in Premiere Pro.", "icon": "film", "link_url": "", "link_label": "" },
+    { "title": "Digital marketing", "description": "Campaign visuals and content plans that help your page reach and engage the right people.", "icon": "megaphone", "link_url": "", "link_label": "" },
+    { "title": "Memes", "description": "Relatable, shareable content. See what I make on Just Sarcastic Things.", "icon": "smile", "link_url": "https://www.facebook.com/justsarcasticthings", "link_label": "Visit the page" },
+    { "title": "Printing services", "description": "Print-ready files and printing through Mson Printers, from flex banners to visiting cards.", "icon": "printer", "link_url": "https://msonprinters.com.np", "link_label": "Visit Mson Printers" }
+  ],
+  "skills": [
+    { "name": "Figma", "category": "Design" },
+    { "name": "Adobe XD", "category": "Design" },
+    { "name": "Photoshop", "category": "Design" },
+    { "name": "Illustrator", "category": "Design" },
+    { "name": "Premiere Pro", "category": "Video" },
+    { "name": "HTML & CSS", "category": "Web" },
+    { "name": "JavaScript", "category": "Web" }
+  ],
+  "experience": [
+    {
+      "role": "UI/UX Designer",
+      "company": "Moha Creatives",
+      "start": "2022",
+      "end": "2025",
+      "location": "",
+      "description": "Designed user-centred interfaces with clear, consistent visuals. Worked with cross-functional teams to match design decisions to client goals. Ran user research and usability tests and used the feedback to improve designs. Created wireframes, prototypes and high-fidelity mockups, plus branding and marketing graphics.",
+      "link_url": ""
+    },
+    {
+      "role": "Graphic Designer",
+      "company": "Mson Printers",
+      "start": "2020",
+      "end": "2021",
+      "location": "",
+      "description": "Designed promotional material and social media graphics for community projects. Led branding work that strengthened the company's identity, and edited videos for events and campaigns.",
+      "link_url": "https://msonprinters.com.np"
+    },
+    {
+      "role": "Freelance designer",
+      "company": "Self-employed",
+      "start": "",
+      "end": "Present",
+      "location": "",
+      "description": "Design interfaces and promotional graphics for clients and community projects, and manage timelines so work is delivered on time without cutting corners on quality.",
+      "link_url": ""
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Computer Engineering",
+      "school": "Lumbini Engineering College",
+      "location": "Bhalwari, Nepal",
+      "start": "2021",
+      "end": "2025 (expected)",
+      "description": ""
+    },
+    {
+      "degree": "+2 NEB, Science",
+      "school": "Tilottama Secondary School",
+      "location": "Butwal, Nepal",
+      "start": "2020",
+      "end": "2021",
+      "description": ""
+    }
+  ],
+  "events": [
+    {
+      "title": "KU HackFest 2023",
+      "role": "Participated",
+      "date_text": "29 Sep – 1 Oct 2023",
+      "organizer": "Kathmandu University Computer Club",
+      "description": "Three days of hacking challenges, workshops and networking with students and professionals. A chance to sharpen my skills and learn new techniques in a competitive but supportive setting.",
+      "image_url": "",
+      "link_url": ""
+    },
+    {
+      "title": "LECATHON",
+      "role": "Organized",
+      "date_text": "10–11 Dec 2022",
+      "organizer": "Robotics Club, Lumbini Engineering College",
+      "description": "As a Robotics Club member I helped organize LECATHON, a two-phase national event for technology enthusiasts, with a pre-event on 3 December and the finals on 10–11 December 2022.",
+      "image_url": "",
+      "link_url": ""
+    },
+    {
+      "title": "UTech Hackathon Alpha",
+      "role": "Participated",
+      "date_text": "2–4 Nov 2022",
+      "organizer": "U Tech Club, United Technical College",
+      "description": "Worked with a team to build a working product under time pressure, which improved my problem-solving and teamwork.",
+      "image_url": "",
+      "link_url": ""
+    }
+  ],
+  "socials": [
+    { "platform": "facebook", "url": "https://www.facebook.com/itsmeashmit" },
+    { "platform": "instagram", "url": "https://www.instagram.com/itsmeasmit/" },
+    { "platform": "linkedin", "url": "https://www.linkedin.com/in/itsmeasmit" },
+    { "platform": "github", "url": "https://www.github.com/itsmeasmit" },
+    { "platform": "x", "url": "https://www.twitter.com/itsmeasmit" },
+    { "platform": "tiktok", "url": "https://www.tiktok.com/@itsmeasmit" },
+    { "platform": "youtube", "url": "https://www.youtube.com/channel/UCQJmM8MM_pMuf5gmJHy2Mgg" }
+  ]
+}
