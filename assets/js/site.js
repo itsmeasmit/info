@@ -1,10 +1,10 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=2';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=2';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter, currentTheme
-} from './ui.js';
+} from './ui.js?v=2';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -455,7 +455,7 @@ const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
 later(startScene);
 async function startScene() {
   try {
-    const { startHero } = await import('./hero3d.js');
+    const { startHero } = await import('./hero3d.js?v=2');
     const ctl = await startHero($('#hero-canvas'), { reduced: reducedMotion(), light: currentTheme() === 'light' });
     if (!ctl) throw new Error('WebGL unavailable');
     addEventListener('themechange', (e) => ctl.setTheme(e.detail === 'light'));

@@ -114,6 +114,7 @@ Sections with nothing in them are hidden from the site and the menu automaticall
 - **If Supabase is unreachable**, visitors see the last content their browser loaded, or the content in `seed.json`. The site never shows a blank page.
 - **Link previews.** `index.html` has the title, description and preview image (`assets/img/og-image.jpg`) used by Facebook, LinkedIn and WhatsApp. Edit them there if your role changes, because these tags have to be in the HTML for those sites to read them.
 - **Colours and fonts** are defined at the top of `assets/css/site.css`.
+- **Editing the code?** Browsers cache the CSS and JavaScript files. After changing one, replace every `?v=2` with `?v=3` (in the three HTML files and the `import` lines of the `.js` files) so visitors get the new version straight away.
 - **Adding a new field** (for example a Behance link on projects): add the field to `assets/js/schema.js`, then add a matching column in Supabase (`alter table public.projects add column behance_url text;`). The admin form picks it up automatically. To show it on the site, add it in `assets/js/site.js`.
 
 ## Troubleshooting
