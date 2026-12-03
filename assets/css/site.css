@@ -156,17 +156,6 @@ p { margin: 0 0 1em; }
 }
 .menu-open { overflow: hidden; }
 
-/* ---------- custom cursor (mouse only) ---------- */
-.cursor, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none; border-radius: 50%; mix-blend-mode: difference; opacity: 0; transition: opacity .3s; }
-.cursor.on, .cursor-dot.on { opacity: 1; }
-.cursor { width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 1px solid #fff; display: grid; place-items: center; transition: width .4s var(--ease), height .4s var(--ease), margin .4s var(--ease), background-color .4s var(--ease), opacity .3s; }
-.cursor-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: #fff; }
-.cursor .cursor-label { font: 500 .75rem var(--mono); color: #000; opacity: 0; transition: opacity .2s; white-space: nowrap; }
-.cursor.hover { width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; background: #fff; }
-.cursor.view { width: 6rem; height: 6rem; margin: -3rem 0 0 -3rem; background: #fff; }
-.cursor.view .cursor-label { opacity: 1; }
-@media (hover: none), (pointer: coarse) { .cursor, .cursor-dot { display: none; } }
-
 /* ---------- reveal animations ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(48px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
 .js [data-reveal].in { opacity: 1; transform: none; }
@@ -611,23 +600,9 @@ p { margin: 0 0 1em; }
 .menu-overlay { background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); box-shadow: none; }
 .lightbox .icon-btn { width: 3.25rem; height: 3.25rem; }
 
-/* the cursor becomes a small magnifying lens */
-.cursor {
-  mix-blend-mode: normal; border: 0; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem;
-  background: rgba(255, 255, 255, .03);
-  -webkit-backdrop-filter: blur(1.5px) saturate(1.4); backdrop-filter: blur(1.5px) saturate(1.4);
-  box-shadow: inset 0 1px 0 0 var(--g-spec), inset 0 0 0 1px var(--g-edge-2), 0 6px 18px rgba(0, 0, 0, .25);
-  transition: width .5s var(--spring), height .5s var(--spring), margin .5s var(--spring), background-color .4s var(--ease), opacity .3s;
-}
-.lg-refract .cursor { -webkit-backdrop-filter: url(#lg-lens) saturate(1.3) brightness(1.06); backdrop-filter: url(#lg-lens) saturate(1.3) brightness(1.06); }
-.cursor.hover { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; background: rgba(255, 255, 255, .05); }
-.cursor.view { width: 6.5rem; height: 6.5rem; margin: -3.25rem 0 0 -3.25rem; background: color-mix(in srgb, var(--accent) 22%, transparent); }
-.cursor .cursor-label { color: var(--fg); text-shadow: 0 1px 10px rgba(0, 0, 0, .45); font-weight: 500; }
-[data-theme="light"] .cursor .cursor-label { text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
-
 /* people who ask for less transparency get solid, calm controls */
 @media (prefers-reduced-transparency: reduce) {
-  .pill, .icon-btn, .chip, .circle-arrow, .status, .theme-switch, .header-inner, .lg-thumb, .lg, .form, .event, .menu-overlay, .cursor {
+  .pill, .icon-btn, .chip, .circle-arrow, .status, .theme-switch, .header-inner, .lg-thumb, .lg, .form, .event, .menu-overlay, .cursor-blob {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: var(--bg-3);
   }
   .menu-overlay { background: var(--bg); }
@@ -647,3 +622,36 @@ p { margin: 0 0 1em; }
   .theme-switch.theme-toggle svg.moon, .theme-switch.theme-toggle svg.sun { width: 14px; height: 14px; }
 }
 @media (max-width: 760px) { .hero-name { font-size: 18vw; } }
+
+/* ---------- liquid cursor ----------
+   A glass droplet replaces the pointer on mouse devices. It stretches in the
+   direction you move and wobbles when you stop (liquid.js), and the page ripples
+   behind it like water. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  html.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: text !important; }
+}
+.cursor { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 300; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.cursor.on { opacity: 1; }
+.cursor-blob {
+  position: absolute; left: -1rem; top: -1rem; width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(2px) saturate(160%) brightness(1.08); backdrop-filter: blur(2px) saturate(160%) brightness(1.08);
+  box-shadow: inset 0 1px 1px 0 var(--g-spec), inset 0 -1px 2px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px var(--g-edge-2), 0 6px 16px rgba(0, 0, 0, .28);
+  transition: width .55s var(--spring), height .55s var(--spring), left .55s var(--spring), top .55s var(--spring), background-color .4s var(--ease);
+  will-change: transform;
+}
+.cursor-blob::before { content: ''; position: absolute; left: 22%; top: 14%; width: 34%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), transparent); filter: blur(.5px); }
+.lg-refract .cursor-blob { -webkit-backdrop-filter: url(#lg-rim) blur(1.5px) saturate(170%) brightness(1.1); backdrop-filter: url(#lg-rim) blur(1.5px) saturate(170%) brightness(1.1); }
+.cursor.hover .cursor-blob { left: -1.85rem; top: -1.85rem; width: 3.7rem; height: 3.7rem; background: rgba(255, 255, 255, .08); }
+.cursor.view .cursor-blob { left: -3rem; top: -3rem; width: 6rem; height: 6rem; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.cursor.down .cursor-blob { left: -.8rem; top: -.8rem; width: 1.6rem; height: 1.6rem; }
+.cursor-label { position: absolute; left: 0; top: 0; translate: -50% -50%; font: 500 .75rem var(--mono); color: var(--fg); white-space: nowrap; opacity: 0; transition: opacity .25s; text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+[data-theme="light"] .cursor-label { text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
+.cursor.view .cursor-label { opacity: 1; }
+[data-theme="light"] .cursor-blob { background: rgba(255, 255, 255, .25); }
+
+/* the water surface over the page (drawn by liquid.js) */
+.water { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 298; pointer-events: none; image-rendering: auto; filter: blur(3px); mix-blend-mode: normal; }
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .water { display: none; } }

@@ -102,38 +102,9 @@ export function initHeader() {
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
-/* ---------------- custom cursor ---------------- */
+/* ---------------- custom cursor: see liquid.js ---------------- */
 
-export function initCursor() {
-  if (!finePointer() || reducedMotion()) return;
-  const ring = Object.assign(document.createElement('div'), { className: 'cursor', innerHTML: '<span class="cursor-label"></span>' });
-  const dot = Object.assign(document.createElement('div'), { className: 'cursor-dot' });
-  ring.setAttribute('aria-hidden', 'true'); dot.setAttribute('aria-hidden', 'true');
-  document.body.append(ring, dot);
-  document.documentElement.classList.add('has-cursor');
-  const label = $('.cursor-label', ring);
-  let x = -100, y = -100, rx = -100, ry = -100;
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    x = e.clientX; y = e.clientY;
-    ring.classList.add('on'); dot.classList.add('on');
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { ring.classList.remove('on'); dot.classList.remove('on'); });
-  document.addEventListener('pointerover', (e) => {
-    const view = e.target.closest('[data-cursor="view"]');
-    const hover = e.target.closest('a, button, [data-cursor], input, textarea, label');
-    ring.classList.toggle('view', Boolean(view));
-    ring.classList.toggle('hover', Boolean(hover) && !view);
-    label.textContent = view?.dataset.cursorLabel || 'View';
-  });
-  const loop = () => {
-    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-}
+export function initCursor() { /* the liquid cursor is started by initLiquid() */ }
 
 /* ---------------- reveals, split text, magnetic buttons, parallax ---------------- */
 
