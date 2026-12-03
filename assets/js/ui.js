@@ -93,8 +93,9 @@ export function initHeader() {
   // Underline the menu item for the section on screen.
   const links = new Map();
   for (const a of $$('.nav a.link[href*="#"], .menu-overlay nav a[href*="#"]')) {
-    const id = a.getAttribute('href').split('#')[1];
-    links.set(id, [...(links.get(id) || []), a]);
+    for (const id of [a.getAttribute('href').split('#')[1], ...(a.dataset.also || '').split(' ').filter(Boolean)]) {
+      links.set(id, [...(links.get(id) || []), a]);
+    }
   }
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) {
@@ -206,7 +207,7 @@ export function renderFooter(c, { home = true } = {}) {
     <div class="wrap footer-bar">
       <span>© ${new Date().getFullYear()} ${esc(s.name || '')}${s.location ? `, ${esc(String(s.location).split(',').slice(-2).join(',').trim())}` : ''}</span>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="${base}#work">Work</a><a href="${base}#about">About</a><a href="${base}#services">Services</a><a href="${base}#contact">Contact</a>
+        <a href="${base}#about">About</a><a href="${base}#services">Services</a><a href="${base}#experience">Experience</a><a href="${base}#work">Work</a><a href="${base}#contact">Contact</a>
       </nav>
       <a href="#top" class="footer-top">Back to top ${ICON.arrow.replace('M7 17L17 7M8 7h9v9', 'M12 19V5M5 12l7-7 7 7')}</a>
     </div>

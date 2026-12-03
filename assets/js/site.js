@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=21';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=21';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=22';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=22';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=21';
-import { initLiquid, slidingThumb } from './liquid.js?v=21';
-import { startArt } from './hero-art.js?v=21';
+} from './ui.js?v=22';
+import { initLiquid, slidingThumb } from './liquid.js?v=22';
+import { startArt } from './hero-art.js?v=22';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -296,6 +296,12 @@ function render(c) {
   renderFooter(c);
   for (const a of $$('[data-nav]')) {
     const k = a.dataset.nav;
+    if (k === 'work') {
+      // "Work" goes to the case studies, or straight to the graphics when there are none.
+      a.hidden = !(c.projects.length || c.gallery.length);
+      a.setAttribute('href', c.projects.length ? '#work' : '#graphics');
+      continue;
+    }
     a.hidden = k === 'experience' ? !(c.experience.length || c.education.length || c.events.length) : !(c[k] || []).length;
   }
   refreshEffects();
