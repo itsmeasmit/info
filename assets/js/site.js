@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=17';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=17';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=19';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=19';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=17';
-import { initLiquid, slidingThumb } from './liquid.js?v=17';
-import { startArt } from './hero-art.js?v=17';
+} from './ui.js?v=19';
+import { initLiquid, slidingThumb } from './liquid.js?v=19';
+import { startArt } from './hero-art.js?v=19';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -93,9 +93,8 @@ function renderMarquee(c) {
 function renderAbout(c) {
   const s = c.settings;
   const paras = paragraphs(s.bio);
-  const lead = paras[0] || s.intro || '';
-  $('#statement').innerHTML = lead.split(/\s+/).map((w) => `<span class="word">${esc(w)}</span>`).join(' ');
-  $('#bio').innerHTML = paras.slice(1).map((p) => `<p>${esc(p)}</p>`).join('');
+  const list = paras.length ? paras : (s.intro ? [s.intro] : []);
+  $('#bio').innerHTML = list.map((p, i) => `<p${i ? '' : ' class="lead"'}>${esc(p)}</p>`).join('');
 
   const photo = safeUrl(s.photo_url, { image: true });
   const fig = $('#about-photo');

@@ -1050,3 +1050,25 @@ input, textarea, [contenteditable] { cursor: text; }
   .about-split .about-photo { order: -1; margin-bottom: 2rem; }
   .about-copy .pill { align-self: flex-start; }
 }
+/* About without the big statement: the bio leads, in reading type */
+.about-copy .prose { margin-top: 0; }
+.about-copy .prose p.lead { font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.55; font-weight: 400; color: var(--fg); letter-spacing: -.01em; max-width: 36rem; }
+.about-copy .prose p.lead + p { margin-top: 1.1rem; }
+
+/* ---------- phone pass ---------- */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .hero-text { order: 0; }
+  .art { order: 1; width: min(100%, 420px); max-width: 420px; justify-self: center; }
+  .hero-name { font-size: clamp(3rem, 16vw, 6rem); }
+}
+/* bigger tap areas for small text links, without changing how they look */
+@media (pointer: coarse) {
+  .s-link, .back, .footer-nav a, .footer-top, .p-meta dd a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-nav { gap: 0 1.25rem; }
+}
+/* tools row: label on top, groups spread across the full width */
+.about-skills { display: block; }
+.about-skills > .label { display: flex; margin: 0 0 1.75rem; padding: 0; }
+.about-skills .skills { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem clamp(2rem, 4vw, 4rem); }
+.about-skills .skills > div { padding-right: 1rem; }
