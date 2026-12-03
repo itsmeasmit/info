@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=9';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=9';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=10';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=10';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=9';
-import { initLiquid, slidingThumb } from './liquid.js?v=9';
-import { startArt } from './hero-art.js?v=9';
+} from './ui.js?v=10';
+import { initLiquid, slidingThumb } from './liquid.js?v=10';
+import { startArt } from './hero-art.js?v=10';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -142,7 +142,8 @@ function coverHTML(p) {
 function renderWorks(items) {
   $('#work').hidden = !items.length;
   const title = $('#work-title');
-  title.innerHTML = `<span class="w"><span>Projects</span></span><sup>(${String(items.length).padStart(2, '0')})</sup>`;
+  title.innerHTML = `<span class="w"><span>Case studies</span></span><sup>(${String(items.length).padStart(2, '0')})</sup>`;
+  $('#works').classList.toggle('odd', items.length % 2 === 1);
   title.dataset.split = 'done';
   title.classList.add('split');
   $('#works').innerHTML = items.map((p, i) => `
@@ -214,10 +215,10 @@ function renderExperience(c) {
         ${i.description ? `<p class="desc">${esc(i.description)}</p>` : ''}
       </li>`;
     }).join('')}</ol>` : '';
-  $('#exp-work').innerHTML = tl('work', c.experience, (i) => i.role, (i) => [i.company, i.location].filter(Boolean).join(', '));
-  $('#exp-edu').innerHTML = tl('education', c.education, (i) => i.degree, (i) => [i.school, i.location].filter(Boolean).join(', '));
+  $('#exp-work').innerHTML = tl('Work', c.experience, (i) => i.role, (i) => [i.company, i.location].filter(Boolean).join(', '));
+  $('#exp-edu').innerHTML = tl('Education', c.education, (i) => i.degree, (i) => [i.school, i.location].filter(Boolean).join(', '));
   $('#events').innerHTML = c.events.length ? `
-    <h3 class="col-title label">community</h3>
+    <h3 class="col-title label">Community</h3>
     <ul class="event-list">${c.events.map((e, i) => {
       const u = safeUrl(e.link_url); const img = safeUrl(e.image_url, { image: true });
       return `<li class="event" data-reveal style="--d:${(i % 3) * 0.08}s">
@@ -260,9 +261,6 @@ function showQuote(i) {
 
 function renderContact(c) {
   const s = c.settings;
-  const mail = $('#mail-btn');
-  mail.hidden = !s.email;
-  if (s.email) { mail.href = `mailto:${s.email}`; mail.innerHTML = 'Send an<br>email'; }
   const tel = s.phone ? s.phone.replace(/[^\d+]/g, '') : '';
   $('#contact-list').innerHTML = [
     s.email && `<li><a href="mailto:${esc(s.email)}"><span class="k">Email</span><span class="v">${esc(s.email)}</span>${arrowCircle()}</a></li>`,

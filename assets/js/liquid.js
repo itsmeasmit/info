@@ -284,7 +284,7 @@ function initWater() {
       for (let x = 1; x < W - 1; x++) {
         const i = row + x;
         const nx = a[i - 1] - a[i + 1], ny = a[i - W] - a[i + W];
-        const s = (nx * 0.6 + ny * 0.8) * 1.35;
+        const s = (nx * 0.6 + ny * 0.8) * 1.0;
         const j = i * 4;
         if (s > 0) { d[j] = 255; d[j + 1] = light ? 255 : 246; d[j + 2] = light ? 255 : 225; d[j + 3] = Math.min(light ? 170 : 150, s); }
         else { d[j] = light ? 30 : 0; d[j + 1] = light ? 30 : 0; d[j + 2] = light ? 60 : 10; d[j + 3] = Math.min(light ? 60 : 130, -s); }

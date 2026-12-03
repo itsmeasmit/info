@@ -198,21 +198,13 @@ export function createLightbox() {
 export function renderFooter(c, { home = true } = {}) {
   const s = c.settings || {};
   const base = home ? '' : 'index.html';
-  const socials = (c.socials || []).map((x) => ({ u: safeUrl(x.url), t: x.label || x.platform })).filter((x) => x.u);
-  const labels = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', github: 'GitHub', x: 'X', tiktok: 'TikTok', youtube: 'YouTube', behance: 'Behance', dribbble: 'Dribbble', website: 'Website' };
   $('.footer').innerHTML = `
-    <div class="wrap">
-      <div class="footer-cols">
-        <div><h3>Menu</h3><ul>
-          <li><a href="${base}#work">Work</a></li><li><a href="${base}#about">About</a></li>
-          <li><a href="${base}#services">Services</a></li><li><a href="${base}#contact">Contact</a></li></ul></div>
-        <div><h3>Social</h3><ul>${socials.slice(0, 7).map((x) => `<li><a href="${esc(x.u)}"${ext(x.u)}>${esc(labels[x.t] || x.t)}</a></li>`).join('')}</ul></div>
-        <div><h3>Say hello</h3><ul>
-          ${s.email ? `<li><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></li>` : ''}
-          ${s.phone ? `<li><a href="tel:${esc(s.phone.replace(/[^\d+]/g, ''))}">${esc(s.phone)}</a></li>` : ''}</ul></div>
-        <div><h3>Based in</h3><ul><li>${esc(s.location || 'Nepal')}</li></ul></div>
-      </div>
-      <div class="footer-copy"><span>© ${new Date().getFullYear()} ${esc(s.name || '')}</span><a href="#top">Back to top</a></div>
+    <div class="wrap footer-bar">
+      <span>© ${new Date().getFullYear()} ${esc(s.name || '')}${s.location ? `, ${esc(String(s.location).split(',').slice(-2).join(',').trim())}` : ''}</span>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="${base}#work">Work</a><a href="${base}#about">About</a><a href="${base}#services">Services</a><a href="${base}#contact">Contact</a>
+      </nav>
+      <a href="#top" class="footer-top">Back to top ${ICON.arrow.replace('M7 17L17 7M8 7h9v9', 'M12 19V5M5 12l7-7 7 7')}</a>
     </div>
     <div class="wordmark" aria-hidden="true">${esc(firstName(s.name) || 'Angel')}</div>`;
   fitWordmark();
@@ -223,8 +215,8 @@ function fitWordmark() {
   const el = $('.wordmark');
   if (!el) return;
   el.style.fontSize = '100px';
-  const w = el.scrollWidth;
-  if (w) el.style.fontSize = `${(100 * document.documentElement.clientWidth * 0.985) / w}px`;
+  const w = el.getBoundingClientRect().width; // the element is sized to its text (width: max-content)
+  if (w) el.style.fontSize = `${(100 * document.documentElement.clientWidth * 0.97) / w}px`;
 }
 addEventListener('resize', fitWordmark);
 document.fonts?.ready.then(fitWordmark);

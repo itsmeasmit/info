@@ -15,15 +15,15 @@
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   
-  <link rel="modulepreload" href="assets/js/site.js?v=9">
-  <link rel="stylesheet" href="assets/css/site.css?v=9">
+  <link rel="modulepreload" href="assets/js/site.js?v=10">
+  <link rel="stylesheet" href="assets/css/site.css?v=10">
   <script>
     // Apply the saved theme before the page paints, and decide whether to show the intro.
     try { if (localStorage.getItem('aa-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     try { if (sessionStorage.getItem('aa-intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}
   </script>
   <style>.no-intro .loader { display: none; }</style>
-  <script type="module" src="assets/js/site.js?v=9"></script>
+  <script type="module" src="assets/js/site.js?v=10"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -130,15 +130,20 @@
         <div class="art-comment" id="art-comment" aria-hidden="true">Looks great!</div>
       </div>
       <div class="wrap hero-top">
-        <p class="mono" data-field="role_label">[ UI/UX &amp; Graphic Designer ]</p>
         <span class="status" id="status" hidden><span class="dot" aria-hidden="true"></span><span data-field="availability_note">Available for freelance work</span></span>
       </div>
       <div class="wrap hero-bottom">
         <p class="greeting" data-field="greeting">नमस्ते, I'm</p>
         <h1 class="hero-name" id="hero-name"><span class="row">Angel</span><span class="row outline">Acharya</span></h1>
         <div class="hero-meta">
-          <p class="hero-role" data-field="role">UI/UX &amp; Graphic Designer</p>
-          <p class="hero-intro" data-field="intro">I design clear, friendly interfaces and bold graphics for brands, clubs and events across Nepal.</p>
+          <div class="hero-copy">
+            <p class="hero-role" data-field="role">UI/UX &amp; Graphic Designer</p>
+            <p class="hero-intro" data-field="intro">I design clear, friendly interfaces and bold graphics for brands, clubs and events across Nepal.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="pill solid" href="#work" data-magnetic="0.2">View my work</a>
+            <a class="pill" href="#contact" data-magnetic="0.2">Get in touch</a>
+          </div>
           <span class="scroll-cue"><i></i>Scroll</span>
         </div>
       </div>
@@ -152,7 +157,7 @@
 
     <!-- About -->
     <section class="section wrap" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="label" style="margin-bottom:2rem">about</h2>
+      <h2 id="about-title" class="label" style="margin-bottom:2rem">About</h2>
       <p class="statement" id="statement"></p>
       <div class="about-grid">
         <figure class="about-photo" id="about-photo" data-reveal hidden style="margin:0">
@@ -172,7 +177,7 @@
     <!-- Selected work -->
     <section class="section wrap" id="work" aria-labelledby="work-title" hidden>
       <div class="section-head">
-        <div><span class="label">selected work</span><h2 id="work-title" data-split>Projects</h2></div>
+        <div><span class="label">Selected work</span><h2 id="work-title" data-split>Case studies</h2></div>
         <p class="side" data-reveal>App and web interfaces, from first sketch to clickable prototype. Open a project for the full case study.</p>
       </div>
       <div class="works" id="works"></div>
@@ -182,7 +187,7 @@
     <section class="hscroll" id="graphics" aria-labelledby="graphics-title" hidden>
       <div class="hscroll-sticky">
         <div class="wrap hscroll-head">
-          <div><span class="label">graphic design</span><h2 id="graphics-title">Visuals</h2></div>
+          <div><span class="label">Graphic design</span><h2 id="graphics-title">Posters, banners &amp; campaigns</h2></div>
           <div class="filters" id="filters" role="group" aria-label="Filter designs"></div>
         </div>
         <div class="htrack" id="htrack"></div>
@@ -193,7 +198,7 @@
     <!-- Services -->
     <section class="section wrap" id="services" aria-labelledby="services-title" hidden>
       <div class="section-head">
-        <div><span class="label">services</span><h2 id="services-title" data-split>What I do</h2></div>
+        <div><span class="label">Services</span><h2 id="services-title" data-split>How I can help</h2></div>
         <p class="side" data-reveal>From a single poster to a full app, here's how I can help.</p>
       </div>
       <ul class="services" id="services-list"></ul>
@@ -202,7 +207,7 @@
     <!-- Experience -->
     <section class="section wrap" id="experience" aria-labelledby="exp-title" hidden>
       <div class="section-head">
-        <div><span class="label">journey</span><h2 id="exp-title" data-split>Experience</h2></div>
+        <div><span class="label">Journey</span><h2 id="exp-title" data-split>Experience &amp; education</h2></div>
       </div>
       <div class="exp-grid">
         <div class="exp-col" id="exp-work"></div>
@@ -213,7 +218,7 @@
 
     <!-- Testimonials -->
     <section class="section wrap" id="testimonials" aria-labelledby="quotes-title" hidden>
-      <span class="label" id="quotes-title">kind words</span>
+      <span class="label" id="quotes-title">Kind words</span>
       <div class="quotes" style="margin-top:2.5rem">
         <div class="quote-stage" id="quote-stage" aria-live="polite"></div>
         <div class="quote-nav" id="quote-nav"></div>
@@ -222,17 +227,16 @@
 
     <!-- Contact -->
     <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
-      <span class="label">contact</span>
+      <span class="label">Contact</span>
       <h2 class="contact-big" id="contact-title" style="margin-top:1.5rem"><span class="row" data-split>Let's work</span><span class="row accent" data-split>together</span></h2>
       <div class="contact-grid">
         <div data-reveal>
           <p class="contact-text" data-field="contact_text">Have a project in mind? Send a message and I'll get back to you.</p>
-          <a class="mail-btn" id="mail-btn" href="#" data-magnetic="0.35" data-cursor>Send an email</a>
           <ul class="contact-list" id="contact-list"></ul>
           <div class="socials" id="socials"></div>
         </div>
         <form class="form" id="contact-form" novalidate data-reveal style="--d:.1s">
-          <span class="label">write to me</span>
+          <span class="label">Send a message</span>
           <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" required maxlength="200"></div>
           <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
           <div class="field"><label for="cf-subject">Subject (optional)</label><input id="cf-subject" name="subject" maxlength="300"></div>

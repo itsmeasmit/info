@@ -3,15 +3,15 @@
 // Demo mode (no keys in config.js): starts from seed.json and saves changes
 // in this browser's localStorage, so you can try everything without setup.
 
-import config from './config.js?v=9';
-import { COLLECTIONS, IMAGE_FIELDS } from './schema.js?v=9';
+import config from './config.js?v=10';
+import { COLLECTIONS, IMAGE_FIELDS } from './schema.js?v=10';
 
 export const TABLES = Object.keys(COLLECTIONS);
 export const mode = config.supabaseUrl && config.supabaseKey ? 'supabase' : 'demo';
 
 const DEMO_KEY = 'aa-portfolio-demo-v1';
 const CACHE_KEY = 'aa-portfolio-cache-v1';
-const SEED_URL = new URL('../data/seed.json?v=9', import.meta.url);
+const SEED_URL = new URL('../data/seed.json?v=10', import.meta.url);
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 const PUBLIC_PATH = `/storage/v1/object/public/${config.bucket}/`;
 
@@ -68,13 +68,17 @@ function view(state, all) {
 
 /* ---------- demo storage ---------- */
 
+/** Starter content with stable ids, so links like project.html?id=projects-1 keep working. */
+async function seedContent() {
+  const seed = await loadSeed();
+  for (const t of TABLES) (seed[t] || []).forEach((r, i) => { r.id ||= `${t}-${i + 1}`; });
+  return normalize(seed);
+}
+
 async function demoState() {
   let state = ls.get(DEMO_KEY);
   if (!state) {
-    // Give seed items stable ids, and keep them, so every page sees the same items.
-    const seed = await loadSeed();
-    for (const t of TABLES) (seed[t] || []).forEach((r, i) => { r.id ||= `${t}-${i + 1}`; });
-    state = normalize(seed);
+    state = await seedContent();
     ls.set(DEMO_KEY, state);
   }
   return state;
@@ -116,6 +120,14 @@ export async function loadAll({ all = false } = {}) {
   ]);
   const content = { settings: settingsRow?.data || {} };
   TABLES.forEach((t, i) => { content[t] = lists[i] || []; });
+  if (!all && !Object.keys(content.settings).length) {
+    // The profile hasn't been set up in the admin panel yet, so the site shows
+    // the starter content (from the old site). Test entries stay private until
+    // "Add starter content" or a saved profile switches the live data on.
+    const seed = view(await seedContent(), false);
+    content.settings = seed.settings;
+    for (const t of TABLES) content[t] = seed[t];
+  }
   if (!all) ls.set(CACHE_KEY, content);
   return content;
 }
@@ -137,7 +149,7 @@ export async function loadPublic() {
 
 /** What to show when the database can't be reached: the last cached copy, else seed.json. */
 export async function fallbackContent() {
-  return ls.get(CACHE_KEY) || view(normalize(await loadSeed()), false);
+  return ls.get(CACHE_KEY) || view(await seedContent(), false);
 }
 
 /* ---------- writing ---------- */

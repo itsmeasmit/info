@@ -753,3 +753,114 @@ input, textarea, [contenteditable] { cursor: text; }
   .js .art .glass-card, .js .art-cursor { opacity: 1; animation: none; }
   .pen-path { stroke-dashoffset: 0; }
 }
+
+/* =====================================================================
+   Refinement pass (design review)
+   One loud moment (the hero name), calm section titles, San Francisco for
+   every control, monospace only for small metadata, one radius scale.
+   ===================================================================== */
+:root {
+  --section: clamp(5rem, 10vw, 8.5rem);
+  --t-h2: clamp(2.4rem, 5.2vw, 4.6rem);
+  --r-media: 16px;
+  --r-card: 20px;
+  --fg-3: #5D5F6B;
+}
+[data-theme="light"] { --fg-3: #A6A7AD; }
+
+/* eyebrow labels: quiet sans with an accent rule, no brackets */
+.label { display: inline-flex; align-items: center; gap: .65rem; font-family: var(--sans); font-size: .875rem; font-weight: 500; letter-spacing: 0; color: var(--fg-2); }
+.label::before { content: ''; width: 1.5rem; height: 1px; background: var(--accent); color: inherit; }
+.label::after { content: none; }
+.section-head .label, .hscroll-head .label { display: flex; margin-bottom: 1.1rem; }
+.col-title.label { margin-bottom: 1.75rem; }
+
+/* section titles: confident sentence case instead of giant uppercase */
+.section-head h2, .hscroll-head h2 { font-size: var(--t-h2); font-weight: 700; text-transform: none; letter-spacing: -.035em; line-height: 1.02; max-width: 16ch; }
+.section-head h2 sup { font: 500 .9rem var(--sans); color: var(--fg-2); top: .2em; margin-left: .5rem; letter-spacing: 0; }
+.section-head { align-items: flex-end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.section-head .side { font-size: 1.0625rem; }
+.contact-big { font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 700; text-transform: none; letter-spacing: -.045em; line-height: .95; }
+.p-title { font-weight: 700; text-transform: none; letter-spacing: -.045em; line-height: .92; }
+.p-next b { font-weight: 700; text-transform: none; letter-spacing: -.04em; }
+
+/* controls speak San Francisco */
+.nav a.link { font-family: var(--sans); font-size: .875rem; font-weight: 500; letter-spacing: -.005em; }
+.pill { font-family: var(--sans); font-size: .9375rem; font-weight: 600; letter-spacing: -.01em; height: 2.875rem; padding: 0 1.35rem; }
+.header-actions .pill { height: 2.6rem; font-size: .875rem; }
+.chip { font-family: var(--sans); font-size: .8125rem; font-weight: 500; }
+.status { font-family: var(--sans); font-size: .8125rem; font-weight: 500; }
+.facts dt, .contact-list .k { font-family: var(--sans); font-size: .875rem; color: var(--fg-2); }
+.stat > span { font-family: var(--sans); font-size: .9375rem; }
+.skills h3 { font: 500 .875rem var(--sans); }
+.art-label { font-family: var(--sans); }
+
+/* hero: one statement, a clear next step, no repeated role */
+.hero-top { justify-content: flex-end; }
+.hero-meta { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2rem 3rem; align-items: end; }
+.hero-role { margin-bottom: .5rem; }
+.hero-intro { max-width: 34rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 760px) {
+  .hero-meta { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero-cta .pill { flex: 1; justify-content: center; }
+}
+
+/* one slim marquee of tools instead of two giant ones */
+.marquee { padding: 1.1rem 0; }
+.marquee-track.outline { display: none; }
+.marquee-track span { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 600; text-transform: none; letter-spacing: -.02em; color: var(--fg-2); }
+.marquee-track span::after { width: .38em; height: .38em; margin: 0 .9em; }
+
+/* projects: equal columns that adapt to how many there are */
+.works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 3.5rem) clamp(1rem, 2.5vw, 2rem); }
+.work, .work:nth-child(n) { grid-column: auto; margin-top: 0; }
+.work .work-media, .work:nth-child(n) .work-media { aspect-ratio: 4 / 3; border-radius: var(--r-media); }
+.works.odd .work:first-child { grid-column: 1 / -1; }
+.works.odd .work:first-child .work-media { aspect-ratio: 21 / 9; }
+.work-cover { background: radial-gradient(90% 80% at 85% 0%, color-mix(in srgb, var(--accent) 38%, transparent) 0, transparent 60%), radial-gradient(80% 80% at 0% 100%, rgba(91, 108, 255, .38) 0, transparent 60%), var(--bg-3); }
+.work-cover::after { background-size: 32px 32px; opacity: .6; }
+.work-cover b { font-size: 10cqi; font-weight: 700; text-transform: none; letter-spacing: -.045em; line-height: .95; }
+.work-info h3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 650; letter-spacing: -.025em; }
+.work-info .tags { font-family: var(--sans); font-size: .8125rem; }
+@media (max-width: 760px) { .works { grid-template-columns: 1fr; } .works.odd .work:first-child .work-media { aspect-ratio: 4 / 3; } }
+
+/* graphics: readable stacked captions */
+.gcard .gcap { flex-direction: column; align-items: flex-start; gap: .15rem; }
+.gcard .gcap span { font-family: var(--sans); font-size: .8125rem; text-align: left; }
+.gcard .gmedia, .about-photo, .p-cover, .p-gallery figure, .event img { border-radius: var(--r-media); }
+
+/* services: calm rows with a refined hover */
+.service h3 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); font-weight: 650; text-transform: none; letter-spacing: -.025em; line-height: 1.1; }
+.service-row { grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.2fr) auto; }
+.service::before { background: var(--g-tint-hover); }
+.service:hover .service-row { color: var(--fg); padding-inline: 1rem; }
+.service:hover .service-row p { color: var(--fg-2); }
+.service-icon { color: var(--fg-2); transition: color .4s; }
+.service:hover .service-icon { color: var(--accent); }
+.service .s-link { font-family: var(--sans); font-size: .875rem; font-weight: 500; }
+
+/* experience and cards */
+.timeline h4 { font-weight: 700; letter-spacing: -.025em; }
+.event { border-radius: var(--r-card); }
+.event h4 { font-weight: 700; letter-spacing: -.025em; }
+.badge { font-family: var(--sans); font-size: .75rem; }
+
+/* contact: one clear block */
+.contact-grid { align-items: start; }
+.contact-text { margin-bottom: 2rem; }
+.socials .pill { height: 2.5rem; font-size: .875rem; padding: 0 1rem; }
+
+/* compact footer, full-width wordmark */
+.footer { padding-top: 2rem; }
+.footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; font-size: .875rem; color: var(--fg-2); }
+.footer-nav { display: flex; gap: 1.5rem; }
+.footer-nav a:hover, .footer-top:hover { color: var(--fg); }
+.footer-top { display: inline-flex; align-items: center; gap: .4rem; }
+.footer-top svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.wordmark { display: block; width: max-content; font-weight: 800; letter-spacing: -.05em; margin: 2rem 0 -.08em -.03em; line-height: .78; }
+.field label { font-family: var(--sans); font-size: .875rem; }
+@media (max-width: 760px) {
+  .service-row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem 1rem; }
+  .service-row p, .service-row .s-end { grid-column: 2; }
+}
