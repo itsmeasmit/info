@@ -15,15 +15,15 @@
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   
-  <link rel="modulepreload" href="assets/js/site.js?v=10">
-  <link rel="stylesheet" href="assets/css/site.css?v=10">
+  <link rel="modulepreload" href="assets/js/site.js?v=11">
+  <link rel="stylesheet" href="assets/css/site.css?v=11">
   <script>
     // Apply the saved theme before the page paints, and decide whether to show the intro.
     try { if (localStorage.getItem('aa-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     try { if (sessionStorage.getItem('aa-intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}
   </script>
   <style>.no-intro .loader { display: none; }</style>
-  <script type="module" src="assets/js/site.js?v=10"></script>
+  <script type="module" src="assets/js/site.js?v=11"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -75,7 +75,18 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-name">
-      <!-- A live design board: things a UI/UX and graphic designer works with every day -->
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <span class="status" id="status" hidden><span class="dot" aria-hidden="true"></span><span data-field="availability_note">Available for freelance work</span></span>
+          <p class="greeting" data-field="greeting">नमस्ते, I'm</p>
+          <h1 class="hero-name" id="hero-name"><span class="row">Angel</span><span class="row outline">Acharya</span></h1>
+          <p class="hero-role" data-field="role">UI/UX &amp; Graphic Designer</p>
+          <p class="hero-intro" data-field="intro">I design clear, friendly interfaces and bold graphics for brands, clubs and events across Nepal.</p>
+          <div class="hero-cta">
+            <a class="pill solid" href="#work" data-magnetic="0.2">View my work</a>
+            <a class="pill" href="#contact" data-magnetic="0.2">Get in touch</a>
+          </div>
+        </div>
       <div class="art" id="art" aria-label="An illustrated design board: an app screen, colour palette, type card, UI components and a pen-tool curve">
         <svg class="art-pen" data-depth="1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path class="pen-path" d="M6 72 C 18 18, 44 8, 54 40 S 84 88, 96 22" pathLength="1"/>
@@ -129,24 +140,8 @@
         <div class="art-cursor client" id="cur-client" data-depth="8" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2l15 7.5-6.5 1.8L7.3 18z"/></svg><span>Client</span></div>
         <div class="art-comment" id="art-comment" aria-hidden="true">Looks great!</div>
       </div>
-      <div class="wrap hero-top">
-        <span class="status" id="status" hidden><span class="dot" aria-hidden="true"></span><span data-field="availability_note">Available for freelance work</span></span>
       </div>
-      <div class="wrap hero-bottom">
-        <p class="greeting" data-field="greeting">नमस्ते, I'm</p>
-        <h1 class="hero-name" id="hero-name"><span class="row">Angel</span><span class="row outline">Acharya</span></h1>
-        <div class="hero-meta">
-          <div class="hero-copy">
-            <p class="hero-role" data-field="role">UI/UX &amp; Graphic Designer</p>
-            <p class="hero-intro" data-field="intro">I design clear, friendly interfaces and bold graphics for brands, clubs and events across Nepal.</p>
-          </div>
-          <div class="hero-cta">
-            <a class="pill solid" href="#work" data-magnetic="0.2">View my work</a>
-            <a class="pill" href="#contact" data-magnetic="0.2">Get in touch</a>
-          </div>
-          <span class="scroll-cue"><i></i>Scroll</span>
-        </div>
-      </div>
+      <a class="scroll-cue wrap" href="#about"><i></i>Scroll</a>
     </section>
 
     <!-- Services marquee -->

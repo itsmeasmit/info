@@ -864,3 +864,79 @@ input, textarea, [contenteditable] { cursor: text; }
   .service-row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem 1rem; }
   .service-row p, .service-row .s-end { grid-column: 2; }
 }
+
+/* =====================================================================
+   Hierarchy pass
+   One type scale, used the same way everywhere:
+     display  the hero name, and nothing else
+     h1       contact heading, project page title
+     h2       section titles
+     lead     the about statement, project summaries
+     h3       card and row titles
+   Heavy weight is reserved for display and h1; everything else steps down.
+   ===================================================================== */
+:root {
+  --t-display: clamp(3.4rem, 8.6vw, 9rem);
+  --t-h1: clamp(2.75rem, 6vw, 5.5rem);
+  --t-h2: clamp(2.2rem, 4vw, 3.6rem);
+  --t-lead: clamp(1.45rem, 2.5vw, 2.3rem);
+  --t-h3: clamp(1.2rem, 1.7vw, 1.5rem);
+  --t-stat: clamp(2.6rem, 4.4vw, 4rem);
+}
+
+/* hero: text and board share the width, vertically centred */
+.hero { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 7.5rem 0 4.5rem; grid-template-rows: none; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.hero-text { position: relative; z-index: 1; }
+.hero-text .status { margin-bottom: 2rem; }
+.greeting { font-size: 1.125rem; margin-bottom: .75rem; }
+.hero-name { font-size: var(--t-display); font-weight: 800; letter-spacing: -.045em; line-height: .86; margin: 0 0 1.75rem -.04em; }
+.hero-name .row.outline { color: var(--fg); -webkit-text-stroke: 0; }
+.hero-role { font-size: var(--t-h3); font-weight: 600; letter-spacing: -.015em; margin-bottom: .6rem; }
+.hero-intro { font-size: 1.125rem; line-height: 1.55; color: var(--fg-2); max-width: 30rem; margin: 0 0 2rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+.art { position: relative; z-index: 0; right: auto; top: auto; translate: none; width: 100%; max-width: 600px; justify-self: end; }
+.scroll-cue { position: relative; margin-top: clamp(2rem, 5vh, 3.5rem); display: flex; color: var(--fg-2); }
+.scroll-cue:hover { color: var(--fg); }
+@media (max-width: 900px) {
+  .hero { padding-top: 6rem; justify-content: flex-start; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .art { order: -1; justify-self: center; width: min(100%, 460px); left: auto; }
+  .hero-name { font-size: 17vw; }
+  .hero-cta .pill { flex: 1; justify-content: center; }
+  .scroll-cue { display: none; }
+}
+
+/* section titles and statement step down */
+.section-head h2, .hscroll-head h2 { font-size: var(--t-h2); font-weight: 650; letter-spacing: -.03em; line-height: 1.05; }
+.statement { font-size: var(--t-lead); font-weight: 500; line-height: 1.28; letter-spacing: -.02em; max-width: 32ch; }
+.about-grid { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); margin-top: clamp(3rem, 6vw, 4.5rem); }
+.about-photo { max-width: 420px; }
+.stats { margin-top: clamp(3.5rem, 7vw, 5rem); }
+.stat b { font-size: var(--t-stat); font-weight: 700; letter-spacing: -.04em; }
+.contact-big { font-size: var(--t-h1); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.p-title { font-size: var(--t-h1); }
+.p-next b { font-size: var(--t-h2); }
+.work-info h3, .service h3, .timeline h4, .event h4 { font-size: var(--t-h3); font-weight: 600; letter-spacing: -.02em; }
+
+/* experience as a clean résumé: date, role, details on one row */
+.exp-grid { grid-template-columns: 1fr; gap: clamp(3rem, 6vw, 4.5rem); }
+.timeline::before, .timeline .progress, .timeline li::before { display: none; }
+.timeline li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "when head desc" "when where desc"; column-gap: 2rem; align-items: start; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+.timeline li:last-child { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.timeline .when { grid-area: when; padding-top: .3rem; }
+.timeline h4 { grid-area: head; margin: 0 0 .3rem; }
+.timeline .where { grid-area: where; margin: 0; font-weight: 500; }
+.timeline .desc { grid-area: desc; margin: 0; }
+@media (max-width: 760px) {
+  .timeline li { grid-template-columns: 1fr; grid-template-areas: "when" "head" "where" "desc"; row-gap: .35rem; }
+  .timeline .desc { margin-top: .5rem; }
+}
+
+/* quieter brand mark in the footer */
+.wordmark { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: color-mix(in srgb, var(--fg) 7%, transparent); }
+.event-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 360px; }
+}
