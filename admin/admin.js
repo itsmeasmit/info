@@ -80,6 +80,17 @@ function fieldHTML(f, value) {
         `<label title="${esc(name)}"><input type="radio" name="${id}" value="${name}"${name === (v || 'brand') ? ' checked' : ''}><span><svg viewBox="0 0 24 24">${paths}</svg><span class="sr-only">${esc(name)}</span></span></label>`).join('');
       return `<div class="f" data-key="${f.key}" data-type="icon"><fieldset class="icon-grid-wrap" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:500;margin-bottom:.35rem">${esc(f.label)}</legend><div class="icon-grid">${radios}</div></fieldset></div>`;
     }
+    case 'images': {
+      const list = Array.isArray(v) ? v : [];
+      return `<div class="f" data-key="${f.key}" data-type="images" data-value="${esc(JSON.stringify(list))}">
+        <span class="label" id="${id}-label">${esc(f.label)}</span>
+        <ul class="images-list">${imagesListHTML(list)}</ul>
+        <div class="media-buttons"><button type="button" class="btn btn-line" data-upload-many>Add images</button></div>
+        <input type="file" accept="image/*" multiple aria-labelledby="${id}-label" tabindex="-1">
+        <p class="uploading" hidden></p>
+        ${help}
+      </div>`;
+    }
     case 'image':
     case 'file': {
       const isImg = f.type === 'image';
@@ -112,6 +123,11 @@ function fieldHTML(f, value) {
   }
 }
 
+function imagesListHTML(list) {
+  return list.map((u, i) => `<li><img src="${esc(imgSrc(u))}" alt="" loading="lazy">
+    <button type="button" class="icon-btn danger" data-remove-img="${i}" aria-label="Remove image ${i + 1}">${icon('trash', 16)}</button></li>`).join('');
+}
+
 /** Render fields, putting consecutive half-width fields side by side. */
 function fieldsHTML(fields, values) {
   let out = '';
@@ -133,6 +149,7 @@ function readFields(root, fields) {
     if (f.type === 'checkbox') out[f.key] = $('input', box).checked;
     else if (f.type === 'icon') out[f.key] = $('input:checked', box)?.value || 'brand';
     else if (f.type === 'tags') out[f.key] = $('input', box).value.split(',').map((t) => t.trim()).filter(Boolean);
+    else if (f.type === 'images') out[f.key] = JSON.parse(box.dataset.value || '[]');
     else if (f.type === 'image' || f.type === 'file') {
       const input = $('input[type="url"]', box);
       out[f.key] = input.value.trim() || input.dataset.value || '';
@@ -146,7 +163,7 @@ function validate(root, fields) {
   let first = null;
   for (const f of fields) {
     const box = $(`[data-key="${f.key}"]`, root);
-    if (!box || f.type === 'checkbox' || f.type === 'icon') continue;
+    if (!box || f.type === 'checkbox' || f.type === 'icon' || f.type === 'images') continue;
     const control = $('input[type="url"], input:not([type="file"]), textarea, select', box);
     const errEl = $('.err-text', box);
     let value = control.value.trim();
@@ -166,6 +183,17 @@ function validate(root, fields) {
 /** Upload buttons, link pasting and removal for image/file fields inside `root`. */
 function wireMedia(root, { folder, onChange, onBusy }) {
   root.addEventListener('click', (e) => {
+    const many = e.target.closest('[data-type="images"]');
+    if (many) {
+      if (e.target.closest('[data-upload-many]')) $('input[type="file"]', many).click();
+      const rm = e.target.closest('[data-remove-img]');
+      if (rm) {
+        const list = JSON.parse(many.dataset.value || '[]');
+        list.splice(Number(rm.dataset.removeImg), 1);
+        setMany(many, list);
+      }
+      return;
+    }
     const box = e.target.closest('[data-type="image"], [data-type="file"]');
     if (!box) return;
     if (e.target.closest('[data-upload]')) $('input[type="file"]', box).click();
@@ -175,6 +203,27 @@ function wireMedia(root, { folder, onChange, onBusy }) {
     const input = e.target;
     if (input.type !== 'file') return;
     const box = input.closest('[data-key]');
+    if (box.dataset.type === 'images') {
+      const files = [...input.files].filter((f) => f.type.startsWith('image/'));
+      input.value = '';
+      if (!files.length) return;
+      const status = $('.uploading', box);
+      status.hidden = false;
+      onBusy(1);
+      try {
+        for (const [n, file] of files.entries()) {
+          status.textContent = `Compressing and uploading ${n + 1} of ${files.length}…`;
+          const url = await store.upload(file, { folder, image: true });
+          setMany(box, [...JSON.parse(box.dataset.value || '[]'), url]);
+        }
+        status.textContent = 'Uploaded.';
+        setTimeout(() => { status.hidden = true; }, 2000);
+      } catch (err) {
+        status.hidden = true;
+        toast(`Upload failed: ${err.message}`, 'error');
+      } finally { onBusy(-1); }
+      return;
+    }
     const file = input.files[0];
     input.value = '';
     if (!file) return;
@@ -199,6 +248,11 @@ function wireMedia(root, { folder, onChange, onBusy }) {
     if (box && e.target.type === 'url') { e.target.dataset.value = ''; previewMedia(box, e.target.value.trim()); }
   });
 
+  function setMany(box, list) {
+    box.dataset.value = JSON.stringify(list);
+    $('.images-list', box).innerHTML = imagesListHTML(list);
+    onChange();
+  }
   function setMedia(box, url) {
     const input = $('input[type="url"]', box);
     input.value = url.startsWith('data:') ? '' : url;

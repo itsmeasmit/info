@@ -29,8 +29,9 @@ export const COLLECTIONS = {
     fields: [
       { key: 'title', label: 'Project name', type: 'text', required: true },
       { key: 'summary', label: 'One-line summary', type: 'text', help: 'Shown under the project name.' },
-      { key: 'description', label: 'Description', type: 'textarea', rows: 5 },
+      { key: 'description', label: 'Case study', type: 'textarea', rows: 8, help: 'Shown on the project page. Leave an empty line between paragraphs.' },
       { key: 'cover_url', label: 'Cover image', type: 'image', help: 'A screenshot or mockup. Landscape (16:10) looks best.' },
+      { key: 'images', label: 'Project page images', type: 'images', help: 'Screens, mockups and details shown on the project page.' },
       { key: 'role', label: 'Your role', type: 'text', placeholder: 'UI/UX design' },
       { key: 'tags', label: 'Tags', type: 'tags', help: 'Separate tags with commas.' },
       { key: 'year', label: 'Year', type: 'text', placeholder: '2025' },
@@ -113,6 +114,29 @@ export const COLLECTIONS = {
       { key: 'link_url', label: 'Link (optional)', type: 'url' }
     ]
   },
+  testimonials: {
+    label: 'Testimonials', singular: 'testimonial',
+    hint: 'Real quotes from clients or teammates. The section is hidden until you add one.',
+    titleKey: 'name', subtitle: (i) => [i.role, i.company].filter(Boolean).join(', '), imageKey: 'photo_url',
+    fields: [
+      { key: 'quote', label: 'What they said', type: 'textarea', rows: 4, required: true },
+      { key: 'name', label: 'Name', type: 'text', required: true },
+      { key: 'role', label: 'Role', type: 'text', placeholder: 'Founder' },
+      { key: 'company', label: 'Company or club', type: 'text' },
+      { key: 'photo_url', label: 'Photo (optional)', type: 'image' },
+      { key: 'link_url', label: 'Link (optional)', type: 'url' }
+    ]
+  },
+  stats: {
+    label: 'Stats', singular: 'stat',
+    hint: 'Big numbers that count up on the home page, like years of experience or projects finished.',
+    titleKey: 'label', subtitle: (i) => `${i.value || ''}${i.suffix || ''}`,
+    fields: [
+      { key: 'value', label: 'Number', type: 'text', required: true, placeholder: '50', help: 'Digits only. It counts up from zero.' },
+      { key: 'suffix', label: 'After the number', type: 'text', placeholder: '+' },
+      { key: 'label', label: 'Label', type: 'text', required: true, placeholder: 'Projects delivered' }
+    ]
+  },
   socials: {
     label: 'Social links', singular: 'link',
     hint: 'Shown in the contact section.',
@@ -132,6 +156,7 @@ export const SETTINGS_GROUPS = [
       { key: 'greeting', label: 'Greeting', type: 'text', help: 'Small line above your name.' },
       { key: 'role', label: 'What you do', type: 'text' },
       { key: 'intro', label: 'Short introduction', type: 'textarea', rows: 3 },
+      { key: 'tagline', label: 'Loading screen line', type: 'text', help: 'Shown while the site loads.' },
       { key: 'photo_url', label: 'Photo', type: 'image' },
       { key: 'freelance', label: 'Show that I\'m available for work', type: 'checkbox' },
       { key: 'availability_note', label: 'Availability text', type: 'text', placeholder: 'Available for freelance work' }

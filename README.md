@@ -1,11 +1,14 @@
 # Angel Acharya: portfolio and admin panel
 
-A fast, single-page portfolio with an admin panel at `/admin/` for adding, editing, hiding, reordering and deleting everything on the site. It's plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages like your current site. Content is stored in **Supabase** (free tier): a database, a login and image storage.
+A dark, animated portfolio (intro loader, 3D hero, scroll effects, light/dark toggle, a page for each project) with an admin panel at `/admin/` for adding, editing, hiding, reordering and deleting everything on the site. It's plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages like your current site. Content is stored in **Supabase** (free tier): a database, a login and image storage.
 
 ```
-index.html               the public site
+index.html               the home page
+project.html             one page per project  →  project.html?id=…
 admin/                   the admin panel  →  yoursite/admin/
 assets/css/site.css      all site styles (colours and fonts are at the top)
+assets/js/hero3d.js      the 3D shape in the hero (three.js in assets/lib/)
+assets/js/ui.js          cursor, reveals, theme toggle, lightbox
 assets/js/config.js      ← your Supabase URL and key go here
 assets/js/schema.js      the list of sections and fields (the admin forms are built from it)
 assets/js/store.js       loading and saving data
@@ -13,6 +16,7 @@ assets/js/site.js        draws the public site
 assets/data/seed.json    starter content copied from your old site
 assets/fonts/            self-hosted fonts (Anek Latin, Mukta)
 supabase/schema.sql      creates the database tables and access rules
+supabase/update-2-redesign.sql  adds testimonials, stats and project images to an existing database
 .github/workflows/       keeps the free Supabase project from pausing
 CNAME                    your custom domain for GitHub Pages
 ```
@@ -89,9 +93,11 @@ After that you can delete the old `assets/img/` and `cv/` folders and the old th
 | Section | What it controls |
 |---|---|
 | Profile | Name, greeting, role, intro, photo, about text, contact details, CV, Google description |
-| Projects | UI/UX case studies. Tick "Show as a large featured project" for the big layout |
+| Projects | UI/UX case studies. Each gets its own page with a cover, case study text and "Project page images" |
 | Gallery | Graphic design work. Categories become the filter buttons on the site |
 | Services, Skills, Experience, Education, Community, Social links | The matching parts of the site |
+| Testimonials | Real quotes from clients. The section stays hidden until you add one |
+| Stats | The big numbers that count up on the home page |
 | Messages | Everything sent through the contact form |
 
 - **Add**, **edit** (pencil) and **delete** (bin) items. Deleting asks you to confirm first.

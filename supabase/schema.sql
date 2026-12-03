@@ -39,7 +39,8 @@ create table if not exists public.projects (
   summary text, description text, cover_url text, role text,
   tags text[] not null default '{}',
   year text, link_url text, link_label text,
-  featured boolean not null default false
+  featured boolean not null default false,
+  images text[] not null default '{}'
 );
 
 create table if not exists public.gallery (
@@ -107,6 +108,26 @@ create table if not exists public.socials (
   label text
 );
 
+create table if not exists public.testimonials (
+  id uuid primary key default gen_random_uuid(),
+  sort_order int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now(),
+  quote text not null,
+  name text not null,
+  role text, company text, photo_url text, link_url text
+);
+
+create table if not exists public.stats (
+  id uuid primary key default gen_random_uuid(),
+  sort_order int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now(),
+  value text not null,
+  suffix text,
+  label text not null
+);
+
 -- ---------- contact form messages ----------
 create table if not exists public.messages (
   id uuid primary key default gen_random_uuid(),
@@ -138,7 +159,7 @@ create policy "admins write settings" on public.site_settings for all
 do $$
 declare t text;
 begin
-  foreach t in array array['projects','gallery','services','skills','experience','education','events','socials'] loop
+  foreach t in array array['projects','gallery','services','skills','experience','education','events','testimonials','stats','socials'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "read published" on public.%I', t);
     execute format('create policy "read published" on public.%I for select using (published or public.is_admin())', t);
