@@ -15,15 +15,15 @@
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   
-  <link rel="modulepreload" href="assets/js/site.js?v=16">
-  <link rel="stylesheet" href="assets/css/site.css?v=16">
+  <link rel="modulepreload" href="assets/js/site.js?v=17">
+  <link rel="stylesheet" href="assets/css/site.css?v=17">
   <script>
     // Apply the saved theme before the page paints, and decide whether to show the intro.
     try { if (localStorage.getItem('aa-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     try { if (sessionStorage.getItem('aa-intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}
   </script>
   <style>.no-intro .loader { display: none; }</style>
-  <script type="module" src="assets/js/site.js?v=16"></script>
+  <script type="module" src="assets/js/site.js?v=17"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -141,25 +141,21 @@
 
     <!-- About -->
     <section class="section wrap" id="about" aria-labelledby="about-title">
-      <div class="about-intro">
-        <div>
-          <h2 id="about-title" class="label" style="margin-bottom:1.75rem">About</h2>
-          <p class="statement" id="statement"></p>
-        </div>
-        <figure class="about-photo" id="about-photo" data-reveal hidden style="margin:0">
-          <img alt="" data-parallax="12" loading="lazy">
-          <span class="tag" data-field="location_short">Rupandehi, Nepal</span>
+      <div class="about-split">
+        <figure class="about-photo" id="about-photo" data-reveal hidden>
+          <img alt="" data-parallax="10" loading="lazy">
         </figure>
-      </div>
-      <div class="about-details">
-        <div data-reveal>
-          <div class="prose" id="bio"></div>
+        <div class="about-copy">
+          <h2 id="about-title" class="label">About</h2>
+          <p class="statement" id="statement"></p>
+          <div class="prose" id="bio" data-reveal></div>
+          <dl class="facts" id="facts" data-reveal></dl>
           <a class="pill" id="cv-link" href="#" target="_blank" rel="noopener" data-magnetic="0.2" hidden>Download CV</a>
         </div>
-        <div data-reveal style="--d:.1s">
-          <dl class="facts" id="facts"></dl>
-          <div class="skills" id="skills"></div>
-        </div>
+      </div>
+      <div class="about-skills" data-reveal>
+        <h3 class="label">Tools I use</h3>
+        <div class="skills" id="skills"></div>
       </div>
       <div class="stats" id="stats"></div>
     </section>

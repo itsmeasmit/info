@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=16';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=16';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=17';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=17';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=16';
-import { initLiquid, slidingThumb } from './liquid.js?v=16';
-import { startArt } from './hero-art.js?v=16';
+} from './ui.js?v=17';
+import { initLiquid, slidingThumb } from './liquid.js?v=17';
+import { startArt } from './hero-art.js?v=17';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -113,11 +113,18 @@ function renderAbout(c) {
     ['Email', s.email && `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`],
     ['Phone', s.phone && `<a href="tel:${esc(tel)}">${esc(s.phone)}</a>`]
   ].filter(([, v]) => v);
-  $('#facts').innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('#facts').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('#facts').hidden = !facts.length;
 
+  // One chip per tool: "Photoshop" and "Adobe Photoshop" show once, as the fuller name.
   const groups = new Map();
-  for (const sk of c.skills) { const k = sk.category || 'Tools'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(sk.name); }
+  const norm = (n) => String(n || '').trim().toLowerCase().replace(/^adobe\s+/, '');
+  for (const sk of c.skills) {
+    const k = sk.category || 'Tools'; if (!groups.has(k)) groups.set(k, []);
+    const list = groups.get(k); const i = list.findIndex((n) => norm(n) === norm(sk.name));
+    if (i < 0) list.push(sk.name); else if (String(sk.name).length > list[i].length) list[i] = sk.name;
+  }
+  $('.about-skills').hidden = !groups.size;
   $('#skills').innerHTML = [...groups].map(([cat, names]) => `<div><h3>${esc(cat)}</h3><ul>${names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('');
 
   const cv = safeUrl(s.cv_url);
