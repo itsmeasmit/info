@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=19';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=19';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=20';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=20';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=19';
-import { initLiquid, slidingThumb } from './liquid.js?v=19';
-import { startArt } from './hero-art.js?v=19';
+} from './ui.js?v=20';
+import { initLiquid, slidingThumb } from './liquid.js?v=20';
+import { startArt } from './hero-art.js?v=20';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -93,8 +93,9 @@ function renderMarquee(c) {
 function renderAbout(c) {
   const s = c.settings;
   const paras = paragraphs(s.bio);
-  const list = paras.length ? paras : (s.intro ? [s.intro] : []);
-  $('#bio').innerHTML = list.map((p, i) => `<p${i ? '' : ' class="lead"'}>${esc(p)}</p>`).join('');
+  // One paragraph: the "about me" part of the bio (its opening line repeats the hero intro).
+  const one = paras.length > 1 ? paras[1] : (paras[0] || s.intro || '');
+  $('#bio').innerHTML = one ? `<p class="lead">${esc(one)}</p>` : '';
 
   const photo = safeUrl(s.photo_url, { image: true });
   const fig = $('#about-photo');
@@ -115,16 +116,15 @@ function renderAbout(c) {
   $('#facts').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   $('#facts').hidden = !facts.length;
 
-  // One chip per tool: "Photoshop" and "Adobe Photoshop" show once, as the fuller name.
-  const groups = new Map();
+  // One row of tools; "Photoshop" and "Adobe Photoshop" show once, as the fuller name.
   const norm = (n) => String(n || '').trim().toLowerCase().replace(/^adobe\s+/, '');
+  const tools = [];
   for (const sk of c.skills) {
-    const k = sk.category || 'Tools'; if (!groups.has(k)) groups.set(k, []);
-    const list = groups.get(k); const i = list.findIndex((n) => norm(n) === norm(sk.name));
-    if (i < 0) list.push(sk.name); else if (String(sk.name).length > list[i].length) list[i] = sk.name;
+    const i = tools.findIndex((n) => norm(n) === norm(sk.name));
+    if (i < 0) tools.push(sk.name); else if (String(sk.name).length > tools[i].length) tools[i] = sk.name;
   }
-  $('.about-skills').hidden = !groups.size;
-  $('#skills').innerHTML = [...groups].map(([cat, names]) => `<div><h3>${esc(cat)}</h3><ul>${names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('');
+  $('#skills').innerHTML = tools.map((n) => `<li>${esc(n)}</li>`).join('');
+  $('#skills').hidden = !tools.length;
 
   const cv = safeUrl(s.cv_url);
   $('#cv-link').hidden = !cv;

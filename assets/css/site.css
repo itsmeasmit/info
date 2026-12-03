@@ -1072,3 +1072,7 @@ input, textarea, [contenteditable] { cursor: text; }
 .about-skills > .label { display: flex; margin: 0 0 1.75rem; padding: 0; }
 .about-skills .skills { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem clamp(2rem, 4vw, 4rem); }
 .about-skills .skills > div { padding-right: 1rem; }
+/* tools: a single row of chips under the bio */
+.tool-row { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; max-width: 38rem; }
+.tool-row[hidden] { display: none; }
+.tool-row li { padding: .42rem .9rem; border: 1px solid var(--line-2); border-radius: 99px; font-size: .875rem; font-weight: 500; color: var(--fg); }

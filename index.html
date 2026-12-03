@@ -15,15 +15,15 @@
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   
-  <link rel="modulepreload" href="assets/js/site.js?v=19">
-  <link rel="stylesheet" href="assets/css/site.css?v=19">
+  <link rel="modulepreload" href="assets/js/site.js?v=20">
+  <link rel="stylesheet" href="assets/css/site.css?v=20">
   <script>
     // Apply the saved theme before the page paints, and decide whether to show the intro.
     try { if (localStorage.getItem('aa-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     try { if (sessionStorage.getItem('aa-intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}
   </script>
   <style>.no-intro .loader { display: none; }</style>
-  <script type="module" src="assets/js/site.js?v=19"></script>
+  <script type="module" src="assets/js/site.js?v=20"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -148,13 +148,10 @@
         <div class="about-copy">
           <h2 id="about-title" class="label">About</h2>
           <div class="prose" id="bio" data-reveal></div>
+          <ul class="tool-row" id="skills" aria-label="Tools I use" data-reveal></ul>
           <dl class="facts" id="facts" data-reveal></dl>
           <a class="pill" id="cv-link" href="#" target="_blank" rel="noopener" data-magnetic="0.2" hidden>Download CV</a>
         </div>
-      </div>
-      <div class="about-skills" data-reveal>
-        <h3 class="label">Tools I use</h3>
-        <div class="skills" id="skills"></div>
       </div>
       <div class="stats" id="stats"></div>
     </section>

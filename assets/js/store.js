@@ -3,15 +3,15 @@
 // Demo mode (no keys in config.js): starts from seed.json and saves changes
 // in this browser's localStorage, so you can try everything without setup.
 
-import config from './config.js?v=19';
-import { COLLECTIONS, IMAGE_FIELDS } from './schema.js?v=19';
+import config from './config.js?v=20';
+import { COLLECTIONS, IMAGE_FIELDS } from './schema.js?v=20';
 
 export const TABLES = Object.keys(COLLECTIONS);
 export const mode = config.supabaseUrl && config.supabaseKey ? 'supabase' : 'demo';
 
 const DEMO_KEY = 'aa-portfolio-demo-v1';
 const CACHE_KEY = 'aa-portfolio-cache-v1';
-const SEED_URL = new URL('../data/seed.json?v=19', import.meta.url);
+const SEED_URL = new URL('../data/seed.json?v=20', import.meta.url);
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 const PUBLIC_PATH = `/storage/v1/object/public/${config.bucket}/`;
 
