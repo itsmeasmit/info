@@ -15,15 +15,15 @@
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   
-  <link rel="modulepreload" href="assets/js/site.js?v=22">
-  <link rel="stylesheet" href="assets/css/site.css?v=22">
+  <link rel="modulepreload" href="assets/js/site.js?v=23">
+  <link rel="stylesheet" href="assets/css/site.css?v=23">
   <script>
     // Apply the saved theme before the page paints, and decide whether to show the intro.
     try { if (localStorage.getItem('aa-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
     try { if (sessionStorage.getItem('aa-intro')) document.documentElement.classList.add('no-intro'); } catch (e) {}
   </script>
   <style>.no-intro .loader { display: none; }</style>
-  <script type="module" src="assets/js/site.js?v=22"></script>
+  <script type="module" src="assets/js/site.js?v=23"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,7 @@
           <p class="hero-role" data-field="role">UI/UX &amp; Graphic Designer</p>
           <p class="hero-intro" data-field="intro">I design clear, friendly interfaces and bold graphics for brands, clubs and events across Nepal.</p>
           <div class="hero-cta">
-            <a class="pill solid" href="#work" data-magnetic="0.2">View my work</a>
+            <a class="pill solid" href="#work" data-nav="work" data-magnetic="0.2">View my work</a>
             <a class="pill" href="#contact" data-magnetic="0.2">Get in touch</a>
           </div>
         </div>
@@ -154,27 +154,6 @@
       <div class="stats" id="stats"></div>
     </section>
 
-    <!-- Selected work -->
-    <section class="section wrap" id="work" aria-labelledby="work-title" hidden>
-      <div class="section-head">
-        <div><span class="label">Selected work</span><h2 id="work-title" data-split>Case studies</h2></div>
-        <p class="side" data-reveal>App and web interfaces, from first sketch to clickable prototype. Open a project for the full case study.</p>
-      </div>
-      <div class="works" id="works"></div>
-    </section>
-
-    <!-- Graphics: horizontal scroll -->
-    <section class="hscroll" id="graphics" aria-labelledby="graphics-title" hidden>
-      <div class="hscroll-sticky">
-        <div class="wrap hscroll-head">
-          <div><span class="label">Graphic design</span><h2 id="graphics-title">Posters, banners &amp; campaigns</h2></div>
-          <div class="filters" id="filters" role="group" aria-label="Filter designs"></div>
-        </div>
-        <div class="htrack" id="htrack"></div>
-        <div class="hprogress" aria-hidden="true"><i id="hprogress"></i></div>
-      </div>
-    </section>
-
     <!-- Services -->
     <section class="section wrap" id="services" aria-labelledby="services-title" hidden>
       <div class="section-head">
@@ -194,6 +173,27 @@
         <div class="exp-col" id="exp-edu"></div>
       </div>
       <div class="events" id="events"></div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="section wrap" id="work" aria-labelledby="work-title" hidden>
+      <div class="section-head">
+        <div><span class="label">Selected work</span><h2 id="work-title" data-split>Case studies</h2></div>
+        <p class="side" data-reveal>App and web interfaces, from first sketch to clickable prototype. Open a project for the full case study.</p>
+      </div>
+      <div class="works" id="works"></div>
+    </section>
+
+    <!-- Graphics: horizontal scroll -->
+    <section class="hscroll" id="graphics" aria-labelledby="graphics-title" hidden>
+      <div class="hscroll-sticky">
+        <div class="wrap hscroll-head">
+          <div><span class="label">Graphic design</span><h2 id="graphics-title">Posters, banners &amp; campaigns</h2></div>
+          <div class="filters" id="filters" role="group" aria-label="Filter designs"></div>
+        </div>
+        <div class="htrack" id="htrack"></div>
+        <div class="hprogress" aria-hidden="true"><i id="hprogress"></i></div>
+      </div>
     </section>
 
     <!-- Testimonials -->
