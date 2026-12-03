@@ -159,7 +159,7 @@ p { margin: 0 0 1em; }
 .menu-overlay nav a { font-size: clamp(2.6rem, 12vw, 4.75rem); font-weight: 900; font-stretch: 120%; letter-spacing: -.04em; line-height: 1.02; text-transform: uppercase; }
 .menu-overlay .menu-foot { display: flex; flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 960px) {
-  .nav a.link, .header-actions .pill { display: none; }
+  .nav, .header-actions .pill { display: none; }
   .menu-btn { display: grid; }
 }
 .menu-open { overflow: hidden; }
@@ -470,3 +470,188 @@ p { margin: 0 0 1em; }
 
 /* shown in place of an image that fails to load */
 .img-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; font: 400 .75rem var(--mono); color: var(--fg-2); background: var(--bg-3); }
+
+/* =====================================================================
+   Liquid glass
+   Buttons and controls are made of glass: they blur and tint what's
+   behind them, catch light on their rim, glow where the pointer is,
+   and (in Chrome, Edge and other Chromium browsers) bend the backdrop
+   at their edges like a real lens. Motion lives in assets/js/liquid.js.
+   ===================================================================== */
+:root {
+  --g-tint: rgba(255, 255, 255, .07);
+  --g-tint-hover: rgba(255, 255, 255, .13);
+  --g-edge: rgba(255, 255, 255, .55);
+  --g-edge-2: rgba(255, 255, 255, .1);
+  --g-spec: rgba(255, 255, 255, .32);
+  --g-glow: rgba(255, 255, 255, .22);
+  --g-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .3);
+  --g-blur: 14px;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+[data-theme="light"] {
+  --g-tint: rgba(255, 255, 255, .42);
+  --g-tint-hover: rgba(255, 255, 255, .7);
+  --g-edge: rgba(255, 255, 255, 1);
+  --g-edge-2: rgba(0, 0, 0, .07);
+  --g-spec: rgba(255, 255, 255, .95);
+  --g-glow: rgba(255, 255, 255, .7);
+  --g-shadow: 0 10px 30px rgba(30, 30, 70, .12), 0 1px 2px rgba(30, 30, 70, .1);
+}
+
+/* the material */
+.pill, .icon-btn, .chip, .mail-btn, .circle-arrow, .status, .theme-switch, .header-inner, .lg-thumb, .lg {
+  position: relative; isolation: isolate;
+  background: var(--g-tint);
+  border: 0;
+  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(170%);
+  backdrop-filter: blur(var(--g-blur)) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 0 var(--g-spec),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, .05),
+    inset 0 0 0 1px var(--g-edge-2),
+    var(--g-shadow);
+  transition: background-color .45s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease);
+}
+/* light caught in the rim: brightest top-left and bottom-right */
+.pill::before, .icon-btn::before, .chip::before, .mail-btn::before, .circle-arrow::before, .status::before, .theme-switch::before, .header-inner::before, .lg-thumb::before, .lg::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: linear-gradient(135deg, var(--g-edge) 0%, transparent 30%, transparent 65%, color-mix(in srgb, var(--g-edge) 55%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* a soft glow that follows the pointer across the surface */
+.pill::after, .icon-btn::after, .chip::after, .mail-btn::after, .circle-arrow::after, .theme-switch::after, .lg::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), var(--g-glow), transparent 58%);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.pill:hover::after, .icon-btn:hover::after, .chip:hover::after, .mail-btn:hover::after, .circle-arrow:hover::after, .theme-switch:hover::after, .lg:hover::after { opacity: 1; }
+.pill > *, .icon-btn > *, .chip > *, .mail-btn > *, .circle-arrow > * { position: relative; z-index: 3; }
+
+/* Chromium bends the backdrop at the edges */
+.lg-refract :is(.pill, .icon-btn, .chip, .circle-arrow, .status, .theme-switch, .lg) {
+  -webkit-backdrop-filter: url(#lg-rim) blur(8px) saturate(170%) brightness(1.04);
+  backdrop-filter: url(#lg-rim) blur(8px) saturate(170%) brightness(1.04);
+}
+.lg-refract :is(.header-inner, .mail-btn) {
+  -webkit-backdrop-filter: url(#lg-rim-lg) blur(10px) saturate(180%) brightness(1.05);
+  backdrop-filter: url(#lg-rim-lg) blur(10px) saturate(180%) brightness(1.05);
+}
+
+/* hover: brighter glass instead of a flat fill */
+.pill:hover, .icon-btn:hover, .chip:hover { background: var(--g-tint-hover); color: var(--fg); }
+/* holding a button down squashes it; liquid.js springs it back on release */
+.lg-down { transform: scale(1.05, .9); transition: transform .18s var(--ease) !important; }
+
+/* tinted glass for primary actions */
+.pill.solid, .mail-btn {
+  background: color-mix(in srgb, var(--accent) 86%, transparent);
+  color: var(--accent-ink);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, .7),
+    inset 0 -3px 8px 0 rgba(140, 80, 0, .28),
+    inset 0 0 0 1px rgba(255, 255, 255, .18),
+    0 10px 28px color-mix(in srgb, var(--accent) 32%, transparent),
+    0 1px 2px rgba(0, 0, 0, .25);
+}
+.pill.solid:hover, .mail-btn:hover { background: color-mix(in srgb, var(--accent) 96%, transparent); color: var(--accent-ink); }
+.pill.solid::after, .mail-btn::after { background: radial-gradient(circle at var(--mx, 35%) var(--my, 20%), rgba(255, 255, 255, .55), transparent 55%); }
+.pill { border: 0; }
+.mail-btn { background-image: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .45) 0, transparent 34%); }
+
+/* small round arrows */
+.circle-arrow { border: 0; }
+.work:hover .circle-arrow, .contact-list a:hover .circle-arrow, .p-next:hover .circle-arrow {
+  background: color-mix(in srgb, var(--accent) 86%, transparent); color: var(--accent-ink); transform: rotate(45deg);
+}
+
+/* status pill */
+.status { border: 0; }
+
+/* floating glass header */
+.site-header { padding: .8rem 0; }
+.site-header.scrolled { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: .55rem 0; }
+.header-inner { border-radius: 999px; padding: .4rem .4rem .4rem 1.1rem; transition: padding .5s var(--ease), background-color .45s var(--ease), box-shadow .45s var(--ease); }
+.site-header:not(.scrolled) .header-inner { background: color-mix(in srgb, var(--g-tint) 60%, transparent); }
+.nav { gap: .15rem; }
+.nav a.link { position: relative; z-index: 1; padding: .55rem .95rem; border-radius: 999px; transition: color .3s; }
+.nav a.link::after { display: none; }
+.header-actions .icon-btn, .header-actions .theme-switch { box-shadow: inset 0 1px 0 0 var(--g-spec), inset 0 0 0 1px var(--g-edge-2); }
+
+/* the sliding glass highlight behind menu items and filters */
+.lg-track { position: relative; }
+.lg-thumb { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); background: var(--g-tint-hover); }
+.lg-thumb.amber { background: color-mix(in srgb, var(--accent) 88%, transparent); box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, .7), inset 0 -2px 6px 0 rgba(140, 80, 0, .25), 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent); }
+.lg-track > :not(.lg-thumb) { position: relative; z-index: 1; }
+
+/* filter chips: glass, with the amber blob marking the active one */
+.chip { border: 0; transition: color .35s var(--ease), background-color .35s var(--ease); }
+.filters.lg-track .chip[aria-pressed="true"] { background: transparent; color: var(--accent-ink); box-shadow: none; }
+.filters.lg-track .chip[aria-pressed="true"]::before { opacity: 0; }
+
+/* glass theme switch */
+.theme-switch {
+  width: 4.5rem; height: 2.75rem; border-radius: 999px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 .78rem; cursor: pointer; color: var(--fg); flex: none;
+}
+.theme-switch.theme-toggle svg.moon, .theme-switch.theme-toggle svg.sun { display: block; width: 16px; height: 16px; position: relative; z-index: 3; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .5; transition: opacity .35s, color .35s; }
+.theme-switch .knob {
+  position: absolute; left: .3rem; top: .3rem; width: 2.15rem; height: 2.15rem; border-radius: 50%; z-index: 2;
+  background: color-mix(in srgb, var(--accent) 88%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -2px 5px rgba(140, 80, 0, .3), 0 4px 12px rgba(0, 0, 0, .25);
+  transition: translate .65s var(--spring);
+}
+.theme-switch[aria-checked="true"] .knob { translate: 1.75rem 0; }
+.theme-switch[aria-checked="false"] .moon, .theme-switch[aria-checked="true"] .sun { opacity: 1; color: var(--accent-ink); }
+
+/* glass panels: frosted, with the same rim light, no lens */
+.form, .event, .menu-overlay {
+  background: var(--g-tint);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 0;
+  box-shadow: inset 0 1px 0 0 var(--g-spec), inset 0 0 0 1px var(--g-edge-2), var(--g-shadow);
+}
+.event { border-radius: 18px; }
+.form { border-radius: 24px; }
+.event:hover { border: 0; background: var(--g-tint-hover); transform: translateY(-6px); }
+.menu-overlay { background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); box-shadow: none; }
+.lightbox .icon-btn { width: 3.25rem; height: 3.25rem; }
+
+/* the cursor becomes a small magnifying lens */
+.cursor {
+  mix-blend-mode: normal; border: 0; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem;
+  background: rgba(255, 255, 255, .03);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.4); backdrop-filter: blur(1.5px) saturate(1.4);
+  box-shadow: inset 0 1px 0 0 var(--g-spec), inset 0 0 0 1px var(--g-edge-2), 0 6px 18px rgba(0, 0, 0, .25);
+  transition: width .5s var(--spring), height .5s var(--spring), margin .5s var(--spring), background-color .4s var(--ease), opacity .3s;
+}
+.lg-refract .cursor { -webkit-backdrop-filter: url(#lg-lens) saturate(1.3) brightness(1.06); backdrop-filter: url(#lg-lens) saturate(1.3) brightness(1.06); }
+.cursor.hover { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; background: rgba(255, 255, 255, .05); }
+.cursor.view { width: 6.5rem; height: 6.5rem; margin: -3.25rem 0 0 -3.25rem; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.cursor .cursor-label { color: var(--fg); text-shadow: 0 1px 10px rgba(0, 0, 0, .45); font-weight: 500; }
+[data-theme="light"] .cursor .cursor-label { text-shadow: 0 1px 10px rgba(255, 255, 255, .8); }
+
+/* people who ask for less transparency get solid, calm controls */
+@media (prefers-reduced-transparency: reduce) {
+  .pill, .icon-btn, .chip, .circle-arrow, .status, .theme-switch, .header-inner, .lg-thumb, .lg, .form, .event, .menu-overlay, .cursor {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: var(--bg-3);
+  }
+  .menu-overlay { background: var(--bg); }
+}
+@media (max-width: 960px) {
+  .header-inner { padding-left: .9rem; }
+}
+@media (max-width: 520px) {
+  .header-inner { padding: .35rem .35rem .35rem .75rem; }
+  .header-actions { gap: .35rem; }
+  .logo { font-size: .8125rem; gap: .5rem; }
+  .logo-mark { width: 1.75rem; height: 1.75rem; }
+  .menu-btn.icon-btn { width: 2.4rem; height: 2.4rem; }
+  .theme-switch { width: 3.9rem; height: 2.4rem; padding: 0 .62rem; }
+  .theme-switch .knob { width: 1.85rem; height: 1.85rem; left: .275rem; top: .275rem; }
+  .theme-switch[aria-checked="true"] .knob { translate: 1.5rem 0; }
+  .theme-switch.theme-toggle svg.moon, .theme-switch.theme-toggle svg.sun { width: 14px; height: 14px; }
+}
+@media (max-width: 760px) { .hero-name { font-size: 14.2vw; } }

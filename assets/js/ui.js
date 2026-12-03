@@ -157,18 +157,7 @@ export function refreshEffects(root = document) {
   for (const el of $$('[data-split]', root)) { splitWords(el); if (!el.classList.contains('in')) revealIO.observe(el); }
   for (const el of $$('[data-reveal]', root)) if (!el.classList.contains('in')) revealIO.observe(el);
 
-  if (finePointer() && !reducedMotion()) {
-    for (const el of $$('[data-magnetic]', root)) {
-      if (el.dataset.magOn) continue;
-      el.dataset.magOn = '1';
-      const strength = Number(el.dataset.magnetic) || 0.3;
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * strength}px, ${(e.clientY - r.top - r.height / 2) * strength}px)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transition = 'transform .6s var(--ease)'; el.style.transform = ''; setTimeout(() => { el.style.transition = ''; }, 600); });
-    }
-  }
+  // Magnetic pull and the jelly stretch for buttons live in liquid.js.
   if (!reducedMotion()) {
     for (const img of $$('[data-parallax]', root)) {
       if (img.dataset.pxOn) continue;

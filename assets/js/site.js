@@ -1,10 +1,11 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=2';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=2';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=3';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=3';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter, currentTheme
-} from './ui.js?v=2';
+} from './ui.js?v=3';
+import { initLiquid, slidingThumb } from './liquid.js?v=3';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -163,7 +164,11 @@ function renderGallery(items) {
   $('#graphics').hidden = !galleryAll.length;
   const cats = [...new Set(galleryAll.map((g) => g.category).filter(Boolean))];
   if (!cats.includes(galleryFilter)) galleryFilter = 'All';
-  $('#filters').innerHTML = cats.length > 1 ? ['All', ...cats].map((c) => `<button type="button" class="chip" aria-pressed="${c === galleryFilter}" data-cat="${esc(c)}">${esc(c)}</button>`).join('') : '';
+  const filters = $('#filters');
+  const thumb = filters.querySelector(':scope > .lg-thumb');
+  filters.innerHTML = cats.length > 1 ? ['All', ...cats].map((c) => `<button type="button" class="chip" aria-pressed="${c === galleryFilter}" data-cat="${esc(c)}">${esc(c)}</button>`).join('') : '';
+  if (thumb) filters.prepend(thumb);
+  else if (cats.length > 1) slidingThumb(filters, { itemSelector: '.chip', activeSelector: '.chip[aria-pressed="true"]', className: 'amber' });
   drawGallery();
 }
 const galleryVisible = () => galleryAll.filter((g) => galleryFilter === 'All' || g.category === galleryFilter);
@@ -428,6 +433,7 @@ function initInteractions() {
 /* =============== start =============== */
 
 initTheme();
+initLiquid();
 initHeader();
 initCursor();
 initInteractions();
@@ -455,7 +461,7 @@ const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
 later(startScene);
 async function startScene() {
   try {
-    const { startHero } = await import('./hero3d.js?v=2');
+    const { startHero } = await import('./hero3d.js?v=3');
     const ctl = await startHero($('#hero-canvas'), { reduced: reducedMotion(), light: currentTheme() === 'light' });
     if (!ctl) throw new Error('WebGL unavailable');
     addEventListener('themechange', (e) => ctl.setTheme(e.detail === 'light'));
