@@ -87,7 +87,7 @@ function webglOK() {
 
 export async function startHero(container, { reduced = false, light = false } = {}) {
   if (!webglOK()) return null;
-  const THREE = await import('../lib/three.module.min.js?v=3');
+  const THREE = await import('../lib/three.module.min.js?v=4');
   const mobile = matchMedia('(max-width: 760px)').matches;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
