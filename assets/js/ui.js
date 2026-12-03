@@ -91,12 +91,16 @@ export function initHeader() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); btn?.focus(); } });
 
   // Underline the menu item for the section on screen.
-  const links = new Map($$('.nav a.link[href*="#"]').map((a) => [a.getAttribute('href').split('#')[1], a]));
+  const links = new Map();
+  for (const a of $$('.nav a.link[href*="#"], .menu-overlay nav a[href*="#"]')) {
+    const id = a.getAttribute('href').split('#')[1];
+    links.set(id, [...(links.get(id) || []), a]);
+  }
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) {
       if (!en.isIntersecting) continue;
-      links.forEach((a) => a.removeAttribute('aria-current'));
-      links.get(en.target.id)?.setAttribute('aria-current', 'true');
+      links.forEach((list) => list.forEach((a) => a.removeAttribute('aria-current')));
+      (links.get(en.target.id) || []).forEach((a) => a.setAttribute('aria-current', 'true'));
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
