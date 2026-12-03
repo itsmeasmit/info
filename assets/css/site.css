@@ -949,3 +949,41 @@ input, textarea, [contenteditable] { cursor: text; }
 .art-label { font: 500 1.9cqw var(--sans); letter-spacing: 0; }
 .art-label::before, .art-label::after { content: none; }
 @media (max-width: 900px) { .art { width: min(100%, 420px); } }
+
+/* hero balance: a slightly smaller name, a board that fills its column */
+:root { --t-display: clamp(3.4rem, 6.4vw, 7.25rem); }
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+.art { max-width: 720px; width: 100%; aspect-ratio: 1 / .9; justify-self: stretch; }
+.art-phone { left: 25%; top: 0; width: 42%; }
+.art-palette { right: 0; top: 14%; width: 31%; }
+.art-ui { left: 0; top: 54%; width: 42%; }
+@media (max-width: 900px) {
+  .hero-name { font-size: 17vw; }
+  .art { width: min(100%, 440px); justify-self: center; }
+}
+
+/* About: statement beside the photo, then details in two even columns */
+.about-intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about-intro .statement { max-width: 24ch; font-size: clamp(1.6rem, 2.9vw, 2.75rem); line-height: 1.22; }
+.about-intro .about-photo { justify-self: end; width: 100%; max-width: 440px; }
+.about-details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.about-details .prose p { font-size: 1.125rem; line-height: 1.65; color: var(--fg-2); max-width: 36rem; }
+.about-details .prose p:first-child { color: var(--fg); }
+.about-details .facts { margin-top: 0; padding-top: 0; border-top: 0; }
+.about-details .skills { margin-bottom: 0; }
+
+/* Contact: heading and details on the left, the form beside them */
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); margin-top: 0; align-items: start; }
+.contact-side .contact-big { margin: 1.1rem 0 1.5rem; }
+.contact-side .contact-text { max-width: 28rem; }
+.contact .form { margin-top: 2.6rem; }
+
+/* section intros: give the supporting line more presence so titles aren't lopsided */
+.section-head .side { font-size: 1.125rem; line-height: 1.55; max-width: 26rem; color: var(--fg-2); }
+
+@media (max-width: 860px) {
+  .about-intro, .about-details, .contact-grid { grid-template-columns: 1fr; }
+  .about-intro .about-photo { justify-self: start; max-width: 360px; }
+  .contact .form { margin-top: 0; }
+}
+.timeline li:not(:has(.desc)) { grid-template-areas: "when head head" "when where where"; }
