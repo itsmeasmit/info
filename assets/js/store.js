@@ -3,15 +3,15 @@
 // Demo mode (no keys in config.js): starts from seed.json and saves changes
 // in this browser's localStorage, so you can try everything without setup.
 
-import config from './config.js?v=11';
-import { COLLECTIONS, IMAGE_FIELDS } from './schema.js?v=11';
+import config from './config.js?v=13';
+import { COLLECTIONS, IMAGE_FIELDS } from './schema.js?v=13';
 
 export const TABLES = Object.keys(COLLECTIONS);
 export const mode = config.supabaseUrl && config.supabaseKey ? 'supabase' : 'demo';
 
 const DEMO_KEY = 'aa-portfolio-demo-v1';
 const CACHE_KEY = 'aa-portfolio-cache-v1';
-const SEED_URL = new URL('../data/seed.json?v=11', import.meta.url);
+const SEED_URL = new URL('../data/seed.json?v=13', import.meta.url);
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 const PUBLIC_PATH = `/storage/v1/object/public/${config.bucket}/`;
 
@@ -379,16 +379,24 @@ export async function importAll(backup) {
   }
 }
 
-/** Fill empty tables with the starter content from seed.json (Supabase only). */
-export async function importStarter() {
+/** Copy the starter content (from the old site) into the database (Supabase only).
+ *  Empty sections get everything. With `merge`, sections that already have a few
+ *  entries also get the starter items they're missing (matched by title). */
+export async function importStarter({ merge = false } = {}) {
   const seed = await loadSeed();
   const current = await loadAll({ all: true });
   const filled = [];
-  if (!current.settings.name) { await saveSettings(seed.settings); filled.push('Profile'); }
+  if (!current.settings.name) { await saveSettings({ ...seed.settings, ...current.settings }); filled.push('Profile'); }
   const sb = await client();
   for (const t of TABLES) {
-    if (current[t].length || !seed[t]?.length) continue;
-    await run(sb.from(t).insert(seed[t].map((r, i) => ({ ...columns(t, r), sort_order: i, published: true }))));
+    const rows = seed[t] || [];
+    if (!rows.length) continue;
+    const key = COLLECTIONS[t].titleKey;
+    const have = new Set(current[t].map((r) => String(r[key] || '').trim().toLowerCase()));
+    const missing = current[t].length && !merge ? [] : rows.filter((r) => !have.has(String(r[key] || '').trim().toLowerCase()));
+    if (!missing.length) continue;
+    const start = current[t].length;
+    await run(sb.from(t).insert(missing.map((r, i) => ({ ...columns(t, r), sort_order: start + i, published: true }))));
     filled.push(COLLECTIONS[t].label);
   }
   return filled;

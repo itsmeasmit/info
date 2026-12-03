@@ -1,5 +1,5 @@
-import * as store from '../assets/js/store.js?v=11';
-import { COLLECTIONS, SETTINGS_GROUPS, SERVICE_ICONS, IMAGE_FIELDS } from '../assets/js/schema.js?v=11';
+import * as store from '../assets/js/store.js?v=13';
+import { COLLECTIONS, SETTINGS_GROUPS, SERVICE_ICONS, IMAGE_FIELDS } from '../assets/js/schema.js?v=13';
 
 /* ================= helpers ================= */
 
@@ -700,6 +700,13 @@ async function openApp() {
       <p>${esc(err.message)}</p>
       <p>Check that you ran <code>supabase/schema.sql</code> in your Supabase project and that the URL and key in <code>assets/js/config.js</code> are correct (README, steps 2 and 3).</p></div></div>`;
     return;
+  }
+  // First sign-in: bring the old site's content in so everything is editable here.
+  if (store.mode === 'supabase' && !state.content.settings.name) {
+    try {
+      const added = await store.importStarter({ merge: true });
+      if (added.length) { await reload(); setTimeout(() => toast(`Your old site's content is now here to edit: ${added.join(', ')}.`), 400); }
+    } catch (err) { setTimeout(() => toast(`Couldn't copy your old content in: ${err.message}`, 'error'), 400); }
   }
   showOnly('app');
   const pill = $('#mode-pill');

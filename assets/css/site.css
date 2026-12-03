@@ -940,3 +940,12 @@ input, textarea, [contenteditable] { cursor: text; }
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 360px; }
 }
+
+/* calmer design board: three cards with room to breathe */
+.art { max-width: 580px; aspect-ratio: 1 / .95; }
+.art-phone { left: 26%; top: 2%; width: 40%; rotate: -4deg; }
+.art-palette { right: 0; top: 16%; width: 30%; }
+.art-ui { left: 0; top: 56%; width: 40%; }
+.art-label { font: 500 1.9cqw var(--sans); letter-spacing: 0; }
+.art-label::before, .art-label::after { content: none; }
+@media (max-width: 900px) { .art { width: min(100%, 420px); } }
