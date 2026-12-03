@@ -1,10 +1,10 @@
 // Project page: project.html?id=<project id>
-import { loadPublic, cachedContent, fallbackContent } from './store.js?v=8';
+import { loadPublic, cachedContent, fallbackContent } from './store.js?v=9';
 import {
   $, esc, safeUrl, ext, paragraphs, ICON, arrowCircle,
   initTheme, initHeader, initCursor, refreshEffects, createLightbox, renderFooter
-} from './ui.js?v=8';
-import { initLiquid } from './liquid.js?v=8';
+} from './ui.js?v=9';
+import { initLiquid } from './liquid.js?v=9';
 
 const lightbox = createLightbox();
 const id = new URLSearchParams(location.search).get('id');

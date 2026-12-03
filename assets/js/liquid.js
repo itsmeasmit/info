@@ -49,7 +49,7 @@ function displacementMap(kind) {
 }
 
 function injectFilters() {
-  const rim = displacementMap('rim'), lens = displacementMap('lens');
+  const rim = displacementMap('rim');
   const filter = (id, href, scale) => `
     <filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage href="${href}" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
@@ -60,7 +60,7 @@ function injectFilters() {
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
   svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-  svg.innerHTML = `<defs>${filter('lg-rim', rim, 28)}${filter('lg-rim-lg', rim, 46)}${filter('lg-lens', lens, 38)}</defs>`;
+  svg.innerHTML = `<defs>${filter('lg-rim', rim, 28)}${filter('lg-rim-lg', rim, 46)}</defs>`;
   document.body.prepend(svg);
 }
 
