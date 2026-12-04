@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=25';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=25';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=26';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=26';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=25';
-import { initLiquid, slidingThumb } from './liquid.js?v=25';
-import { startArt } from './hero-art.js?v=25';
+} from './ui.js?v=26';
+import { initLiquid, slidingThumb } from './liquid.js?v=26';
+import { startArt } from './hero-art.js?v=26';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -237,32 +237,60 @@ function renderExperience(c) {
     }).join('')}</ul>` : '';
 }
 
-let quoteIndex = 0, quoteTimer;
 function renderTestimonials(items) {
   $('#testimonials').hidden = !items.length;
   if (!items.length) return;
-  $('#quote-stage').innerHTML = items.map((q, i) => {
+  const track = $('#t-track');
+  track.innerHTML = items.map((q) => {
     const img = safeUrl(q.photo_url, { image: true });
+    const link = safeUrl(q.link_url);
     const who = [q.role, q.company].filter(Boolean).join(', ');
-    return `<figure class="quote${i === 0 ? ' active' : ''}" aria-hidden="${i !== 0}">
+    const initials = String(q.name || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const name = link ? `<a href="${esc(link)}"${ext(link)}>${esc(q.name)}</a>` : esc(q.name);
+    return `<figure class="event tcard">
+      <svg class="tq" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13C0 5.8 3.6 1.5 10.8 0l1.4 3.3C8.3 4.6 6.4 7 6.2 10.5H12V24H0Zm19 0V13c0-7.2 3.6-11.5 10.8-13l1.4 3.3c-3.9 1.3-5.8 3.7-6 7.2H31V24H19Z" fill="currentColor"/></svg>
       <blockquote>${esc(q.quote)}</blockquote>
-      <figcaption>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}<div><b>${esc(q.name)}</b>${who ? `<span>${esc(who)}</span>` : ''}</div></figcaption>
+      <button class="t-more" type="button" hidden>Read more</button>
+      <figcaption>${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<span class="t-avatar" aria-hidden="true">${esc(initials)}</span>`}<div><b>${name}</b>${who ? `<span>${esc(who)}</span>` : ''}</div></figcaption>
     </figure>`;
   }).join('');
-  $('#quote-nav').innerHTML = items.length > 1
-    ? `<button class="icon-btn" type="button" data-q="-1" aria-label="Previous testimonial">${ICON.prev}</button><button class="icon-btn" type="button" data-q="1" aria-label="Next testimonial">${ICON.next}</button><span class="mono" id="quote-count"></span>`
-    : '';
-  showQuote(0);
+  requestAnimationFrame(() => {
+    for (const card of $$('.tcard', track)) {
+      const bq = $('blockquote', card);
+      $('.t-more', card).hidden = bq.scrollHeight <= bq.clientHeight + 2;
+    }
+    updateTestimonialNav();
+  });
 }
-function showQuote(i) {
-  const all = $$('#quote-stage .quote');
-  if (!all.length) return;
-  quoteIndex = (i + all.length) % all.length;
-  all.forEach((q, n) => { q.classList.toggle('active', n === quoteIndex); q.setAttribute('aria-hidden', String(n !== quoteIndex)); });
-  const ct = $('#quote-count');
-  if (ct) ct.textContent = `${String(quoteIndex + 1).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}`;
-  clearInterval(quoteTimer);
-  if (all.length > 1 && !reducedMotion()) quoteTimer = setInterval(() => showQuote(quoteIndex + 1), 7000);
+function updateTestimonialNav() {
+  const track = $('#t-track'), nav = $('#t-nav');
+  if (!track || !nav) return;
+  const max = track.scrollWidth - track.clientWidth;
+  nav.hidden = max < 4;
+  $('[data-t="-1"]', nav).disabled = track.scrollLeft < 4;
+  $('[data-t="1"]', nav).disabled = track.scrollLeft > max - 4;
+}
+function initTestimonials() {
+  const track = $('#t-track'), nav = $('#t-nav');
+  $('[data-t="-1"]', nav).innerHTML = ICON.prev;
+  $('[data-t="1"]', nav).innerHTML = ICON.next;
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-t]'); if (!b) return;
+    const card = $('.tcard', track); const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * .8;
+    track.scrollBy({ left: Number(b.dataset.t) * step, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  });
+  track.addEventListener('scroll', updateTestimonialNav, { passive: true });
+  addEventListener('resize', updateTestimonialNav);
+  track.addEventListener('click', (e) => {
+    const b = e.target.closest('.t-more'); if (!b) return;
+    const card = b.closest('.tcard'); const open = card.classList.toggle('open');
+    b.textContent = open ? 'Show less' : 'Read more';
+  });
+  // drag to scroll with a mouse
+  let down = null;
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return; down = { x: e.clientX, left: track.scrollLeft, moved: false }; });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 4) { down.moved = true; track.classList.add('dragging'); } track.scrollLeft = down.left - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = null; track.classList.remove('dragging'); });
 }
 
 function renderContact(c) {
@@ -405,7 +433,7 @@ function initInteractions() {
     if (!b) return;
     lightbox.open(galleryVisible().map((g) => ({ src: safeUrl(g.image_url, { image: true }), title: g.title, sub: [g.client, g.year].filter(Boolean).join(', ') })), Number(b.dataset.index));
   });
-  $('#quote-nav').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) showQuote(quoteIndex + Number(b.dataset.q)); });
+  initTestimonials();
 
   const form = $('#contact-form'), status = $('#form-status'), btn = $('button[type="submit"]', form);
   form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));

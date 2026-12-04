@@ -1,5 +1,5 @@
-import * as store from '../assets/js/store.js?v=25';
-import { COLLECTIONS, SETTINGS_GROUPS, SERVICE_ICONS, IMAGE_FIELDS } from '../assets/js/schema.js?v=25';
+import * as store from '../assets/js/store.js?v=26';
+import { COLLECTIONS, SETTINGS_GROUPS, SERVICE_ICONS, IMAGE_FIELDS } from '../assets/js/schema.js?v=26';
 
 /* ================= helpers ================= */
 
