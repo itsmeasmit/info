@@ -211,93 +211,6 @@ function initThemeSwitch() {
   }
 }
 
-/* ---------- water: the whole screen behaves like a liquid surface ----------
-   A small wave simulation runs on a low-resolution grid. Moving the cursor (or a
-   finger) pushes the surface; waves spread, bounce and fade, and are drawn as
-   soft highlights and shadows over the page. It sleeps when the water is still. */
-
-function initWater() {
-  if (reduced()) return;
-  const canvas = document.createElement('canvas');
-  canvas.className = 'water';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.append(canvas);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  const CELL = fine() ? 6 : 8;
-  let W = 0, H = 0, a, b, img;
-  const size = () => {
-    W = Math.ceil(innerWidth / CELL) + 2; H = Math.ceil(innerHeight / CELL) + 2;
-    canvas.width = W; canvas.height = H;
-    a = new Float32Array(W * H); b = new Float32Array(W * H);
-    img = ctx.createImageData(W, H);
-  };
-  size();
-  addEventListener('resize', size);
-
-  let running = false, quiet = 0, last = null;
-  const isLight = () => document.documentElement.dataset.theme === 'light';
-
-  const push = (cx, cy, strength, radius) => {
-    const gx = Math.round(cx / CELL) + 1, gy = Math.round(cy / CELL) + 1;
-    for (let y = -radius; y <= radius; y++) for (let x = -radius; x <= radius; x++) {
-      const d = Math.hypot(x, y);
-      if (d > radius) continue;
-      const i = (gy + y) * W + (gx + x);
-      if (i > 0 && i < a.length) a[i] += strength * (1 - d / radius) ** 2;
-    }
-    quiet = 0;
-    if (!running && !document.hidden) { running = true; requestAnimationFrame(step); }
-  };
-
-  addEventListener('pointermove', (e) => {
-    const p = { x: e.clientX, y: e.clientY };
-    if (last) {
-      // draw a stroke between samples so fast moves leave a continuous wake
-      const dist = Math.hypot(p.x - last.x, p.y - last.y);
-      const n = Math.min(12, Math.ceil(dist / (CELL * 2)));
-      const strength = Math.min(260, 40 + dist * 4.5);
-      for (let k = 1; k <= n; k++) push(last.x + (p.x - last.x) * k / n, last.y + (p.y - last.y) * k / n, strength / n, 3);
-    }
-    last = p;
-  }, { passive: true });
-  addEventListener('pointerdown', (e) => push(e.clientX, e.clientY, 420, 5), { passive: true });
-  document.addEventListener('pointerleave', () => { last = null; });
-
-  function step() {
-    // wave equation with damping
-    let energy = 0;
-    for (let y = 1; y < H - 1; y++) {
-      const row = y * W;
-      for (let x = 1; x < W - 1; x++) {
-        const i = row + x;
-        const v = (a[i - 1] + a[i + 1] + a[i - W] + a[i + W]) * 0.5 - b[i];
-        b[i] = v * 0.972;
-        energy += v < 0 ? -v : v;
-      }
-    }
-    const t = a; a = b; b = t;
-
-    // shade: light from the top left; bright crests, soft shadows in the troughs
-    const d = img.data, light = isLight();
-    for (let y = 1; y < H - 1; y++) {
-      const row = y * W;
-      for (let x = 1; x < W - 1; x++) {
-        const i = row + x;
-        const nx = a[i - 1] - a[i + 1], ny = a[i - W] - a[i + W];
-        const s = (nx * 0.6 + ny * 0.8) * 1.0;
-        const j = i * 4;
-        if (s > 0) { d[j] = 255; d[j + 1] = light ? 255 : 246; d[j + 2] = light ? 255 : 225; d[j + 3] = Math.min(light ? 170 : 150, s); }
-        else { d[j] = light ? 30 : 0; d[j + 1] = light ? 30 : 0; d[j + 2] = light ? 60 : 10; d[j + 3] = Math.min(light ? 60 : 130, -s); }
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-
-    quiet = energy < W * H * 0.002 ? quiet + 1 : 0;
-    if (quiet > 30 || document.hidden) { running = false; a.fill(0); b.fill(0); ctx.clearRect(0, 0, W, H); return; }
-    requestAnimationFrame(step);
-  }
-}
-
 /* ---------- start ---------- */
 
 export function initLiquid() {
@@ -305,6 +218,5 @@ export function initLiquid() {
   if (canRefract()) document.documentElement.classList.add('lg-refract');
   initPointer();
   initThemeSwitch();
-  initWater();
   slidingThumb(document.querySelector('.nav'), { itemSelector: 'a.link', activeSelector: 'a.link[aria-current="true"]', followHover: true });
 }
