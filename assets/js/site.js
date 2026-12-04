@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=28';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=28';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=29';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=29';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=28';
-import { initLiquid, slidingThumb } from './liquid.js?v=28';
-import { startArt } from './hero-art.js?v=28';
+} from './ui.js?v=29';
+import { initLiquid, slidingThumb } from './liquid.js?v=29';
+import { startArt } from './hero-art.js?v=29';
 
 const lightbox = createLightbox();
 let current = { settings: {} };
@@ -207,6 +207,17 @@ function renderServices(items) {
   }).join('');
 }
 
+// A description written as "Intro. - point - point" (or one point per line) becomes
+// an intro line plus a bullet list; long lists show four points and a "Show more".
+function describe(text) {
+  const t = String(text).trim();
+  const parts = t.split(/(?<=[.!?:])\s+[-–•*]\s+|\n+\s*[-–•*]?\s*/).map((x) => x.replace(/^[-–•*]\s+/, '').trim()).filter(Boolean);
+  if (parts.length < 3) return `<div class="desc"><p>${esc(t)}</p></div>`;
+  const intro = /^[-–•*]\s/.test(t) ? '' : parts.shift();
+  const extra = parts.length - 4;
+  return `<div class="desc">${intro ? `<p>${esc(intro)}</p>` : ''}<ul class="points${extra > 0 ? ' clamped' : ''}">${parts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${extra > 0 ? `<button class="more-pts" type="button" data-more="${extra}">Show ${extra} more</button>` : ''}</div>`;
+}
+
 function renderExperience(c) {
   const any = c.experience.length || c.education.length || c.events.length;
   $('#experience').hidden = !any;
@@ -216,9 +227,9 @@ function renderExperience(c) {
       const u = safeUrl(i.link_url); const where = place(i);
       return `<li data-reveal>
         <span class="when">${esc(range(i))}</span>
-        <h4>${esc(head(i))}</h4>
-        ${where ? `<p class="where">${u ? `<a href="${esc(u)}"${ext(u)}>${esc(where)}</a>` : esc(where)}</p>` : ''}
-        ${i.description ? `<p class="desc">${esc(i.description)}</p>` : ''}
+        <div class="role"><h4>${esc(head(i))}</h4>
+        ${where ? `<p class="where">${u ? `<a href="${esc(u)}"${ext(u)}>${esc(where)}</a>` : esc(where)}</p>` : ''}</div>
+        ${i.description ? describe(i.description) : ''}
       </li>`;
     }).join('')}</ol>` : '';
   $('#exp-work').innerHTML = tl('Work', c.experience, (i) => i.role, (i) => [i.company, i.location].filter(Boolean).join(', '));
@@ -434,6 +445,11 @@ function initInteractions() {
     lightbox.open(galleryVisible().map((g) => ({ src: safeUrl(g.image_url, { image: true }), title: g.title, sub: [g.client, g.year].filter(Boolean).join(', ') })), Number(b.dataset.index));
   });
   initTestimonials();
+  $('#experience').addEventListener('click', (e) => {
+    const b = e.target.closest('.more-pts'); if (!b) return;
+    const ul = b.previousElementSibling; const open = ul.classList.toggle('clamped') === false;
+    b.textContent = open ? 'Show less' : `Show ${b.dataset.more} more`;
+  });
 
   const form = $('#contact-form'), status = $('#form-status'), btn = $('button[type="submit"]', form);
   form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));

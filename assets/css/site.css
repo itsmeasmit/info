@@ -1123,3 +1123,26 @@ input, textarea, [contenteditable] { cursor: text; }
 .t-track { align-items: stretch; }
 .tcard.open blockquote { display: block; -webkit-line-clamp: unset; line-clamp: none; max-height: calc(1.6em * 6); overflow-y: auto; overscroll-behavior: contain; padding-right: .5rem; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .tcard figcaption { min-height: 4.6rem; box-sizing: border-box; }
+
+/* experience rows: date | role + company | what I did */
+.timeline > li { grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1.6fr); grid-template-areas: "when role desc"; column-gap: clamp(1.5rem, 3.5vw, 3.5rem); padding: 2rem 0; }
+.timeline > li:not(:has(.desc)) { grid-template-areas: "when role role"; }
+.timeline .when { grid-area: when; padding-top: .35rem; font-size: .8125rem; color: var(--fg-2); white-space: nowrap; }
+.timeline .role { grid-area: role; }
+.timeline .role h4 { margin: 0 0 .45rem; }
+.timeline .role .where { margin: 0; font-size: .9688rem; }
+.timeline .desc { grid-area: desc; margin: 0; max-width: 40rem; padding-top: .2rem; }
+.timeline .desc p { margin: 0; color: var(--fg-2); font-size: .9688rem; line-height: 1.65; }
+.timeline .desc p + .points { margin-top: .85rem; }
+.timeline .points { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.timeline .points li { position: relative; padding-left: 1.1rem; color: var(--fg-2); font-size: .9375rem; line-height: 1.55; }
+.timeline .points li::before { content: ''; position: absolute; left: 0; top: .68em; width: .45rem; height: 1px; background: var(--accent); }
+.timeline .points.clamped li:nth-child(n+5) { display: none; }
+.more-pts { margin-top: .8rem; padding: .3rem 0; min-height: 36px; background: none; border: 0; color: var(--fg); font: inherit; font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); cursor: pointer; }
+.more-pts:hover { text-decoration-color: currentColor; }
+@media (max-width: 860px) {
+  .timeline > li, .timeline > li:not(:has(.desc)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "when" "role" "desc"; row-gap: .6rem; padding: 1.6rem 0; }
+  .timeline .desc { padding-top: .3rem; }
+}
+.timeline ul.points > li { display: block; grid-template: none; border: 0; padding: 0 0 0 1.1rem; margin: 0; }
+.timeline ul.points > li::before { display: block; }
