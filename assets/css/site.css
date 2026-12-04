@@ -1119,3 +1119,7 @@ input, textarea, [contenteditable] { cursor: text; }
 .tcard figcaption span:not(.t-avatar) { display: block; font-size: .8125rem; color: var(--fg-2); margin-top: .1rem; }
 @media (pointer: coarse) { .t-track { cursor: auto; scrollbar-width: none; } .t-track::-webkit-scrollbar { display: none; } }
 .t-track { align-items: flex-start; }
+/* equal-height testimonial cards; a long quote opens inside its card */
+.t-track { align-items: stretch; }
+.tcard.open blockquote { display: block; -webkit-line-clamp: unset; line-clamp: none; max-height: calc(1.6em * 6); overflow-y: auto; overscroll-behavior: contain; padding-right: .5rem; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.tcard figcaption { min-height: 4.6rem; box-sizing: border-box; }
