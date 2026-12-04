@@ -7,8 +7,17 @@ export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)'
 export const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** Allow only safe link targets. */
-export function safeUrl(url, { image = false } = {}) {
+// "instagram.com/me" or "www.site.com" (no https://) is a web address, not a page on this site.
+export function withScheme(url) {
   const u = String(url || '').trim();
+  if (!u || /^[a-z][\w+.-]*:/i.test(u) || /^[/.#?]/.test(u)) return u;
+  const host = u.split(/[/?#]/)[0];
+  if (/\.(html?|php|jpe?g|png|gif|webp|svg|pdf|css|js|json)$/i.test(host)) return u;
+  return /^(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?$/i.test(host) ? `https://${u}` : u;
+}
+
+export function safeUrl(url, { image = false } = {}) {
+  const u = withScheme(url);
   if (!u) return '';
   if (image && /^data:image\/(png|jpe?g|webp|gif|svg\+xml);/i.test(u)) return u;
   if (/^(https?:|mailto:|tel:)/i.test(u)) return u;

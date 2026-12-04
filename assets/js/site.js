@@ -1,12 +1,12 @@
 // Home page: loads the content, draws every section, and runs the motion.
-import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=29';
-import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=29';
+import { loadPublic, cachedContent, fallbackContent, sendMessage, mode } from './store.js?v=30';
+import { SERVICE_ICONS, SOCIAL_PLATFORMS, range } from './schema.js?v=30';
 import {
   $, $$, esc, safeUrl, ext, paragraphs, ICON, arrowCircle, reducedMotion,
   initTheme, initHeader, initCursor, refreshEffects, onScrollFrame, createLightbox, renderFooter
-} from './ui.js?v=29';
-import { initLiquid, slidingThumb } from './liquid.js?v=29';
-import { startArt } from './hero-art.js?v=29';
+} from './ui.js?v=30';
+import { initLiquid, slidingThumb } from './liquid.js?v=30';
+import { startArt } from './hero-art.js?v=30';
 
 const lightbox = createLightbox();
 let current = { settings: {} };

@@ -1,5 +1,5 @@
-import * as store from '../assets/js/store.js?v=29';
-import { COLLECTIONS, SETTINGS_GROUPS, SERVICE_ICONS, IMAGE_FIELDS } from '../assets/js/schema.js?v=29';
+import * as store from '../assets/js/store.js?v=30';
+import { COLLECTIONS, SETTINGS_GROUPS, SERVICE_ICONS, IMAGE_FIELDS } from '../assets/js/schema.js?v=30';
 
 /* ================= helpers ================= */
 
@@ -158,6 +158,15 @@ function readFields(root, fields) {
   return out;
 }
 
+// "instagram.com/me" or "www.site.com" (no https://) is a web address, not a page on this site.
+function withScheme(url) {
+  const u = String(url || '').trim();
+  if (!u || /^[a-z][\w+.-]*:/i.test(u) || /^[/.#?]/.test(u)) return u;
+  const host = u.split(/[/?#]/)[0];
+  if (/\.(html?|php|jpe?g|png|gif|webp|svg|pdf|css|js|json)$/i.test(host)) return u;
+  return /^(www\.)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?$/i.test(host) ? `https://${u}` : u;
+}
+
 /** Show messages next to fields that need fixing. Returns the first bad control, if any. */
 function validate(root, fields) {
   let first = null;
@@ -167,6 +176,7 @@ function validate(root, fields) {
     const control = $('input[type="url"], input:not([type="file"]), textarea, select', box);
     const errEl = $('.err-text', box);
     let value = control.value.trim();
+    if (f.type === 'url' && value) { value = withScheme(value); control.value = value; }
     if (f.type === 'image' || f.type === 'file') value = value || control.dataset.value || '';
     let msg = '';
     if (f.required && !value) msg = `Add ${f.type === 'image' ? 'an image' : `a ${f.label.toLowerCase()}`}.`;
