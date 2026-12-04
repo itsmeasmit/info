@@ -1,10 +1,10 @@
 // Project page: project.html?id=<project id>
-import { loadPublic, cachedContent, fallbackContent } from './store.js?v=27';
+import { loadPublic, cachedContent, fallbackContent } from './store.js?v=28';
 import {
   $, esc, safeUrl, ext, paragraphs, ICON, arrowCircle,
   initTheme, initHeader, initCursor, refreshEffects, createLightbox, renderFooter
-} from './ui.js?v=27';
-import { initLiquid } from './liquid.js?v=27';
+} from './ui.js?v=28';
+import { initLiquid } from './liquid.js?v=28';
 
 const lightbox = createLightbox();
 const id = new URLSearchParams(location.search).get('id');
@@ -15,6 +15,7 @@ function cover(p) {
 }
 
 function render(c) {
+  for (const a of document.querySelectorAll('[data-nav="testimonials"]')) a.hidden = !(c.testimonials || []).length;
   const projects = c.projects || [];
   const i = projects.findIndex((p) => String(p.id) === String(id));
   const el = $('#project');
